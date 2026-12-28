@@ -4,8 +4,8 @@
   "description": "Dashboard điều hành 7 dự án Alliance (ERP · Gmail · KPI)",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0f172a",
+  "background_color": "#f3f6fb",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./icon.svg",

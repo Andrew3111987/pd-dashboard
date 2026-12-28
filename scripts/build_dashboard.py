@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build the standalone Mobile + Desktop PD Command Dashboard (index.html)
+Build the standalone Bright Mobile + Desktop PD Command Dashboard (index.html)
 and the phone-optimized Gmail HTML Digest (email_digest.html) from dashboard-data.json.
 """
 import json
@@ -10,6 +10,7 @@ BASE_DIR = Path("/Users/maithao/pd-dashboard")
 DATA_PATH = BASE_DIR / "data" / "dashboard-data.json"
 APP_OUT = BASE_DIR / "index.html"
 EMAIL_OUT = BASE_DIR / "email_digest.html"
+LIVE_URL = "https://andrew3111987.github.io/pd-dashboard/"
 
 
 def build_web_app(data: dict) -> str:
@@ -20,79 +21,98 @@ def build_web_app(data: dict) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <title>PD Command Dashboard — 7 Dự Án</title>
   <style>
     :root {{
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --primary-bg: #e0f2fe;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --radius: 14px;
+    }}
+    body.dark {{
       --bg: #0b1220;
       --surface: #111a2e;
       --surface-2: #17233d;
       --border: #243352;
+      --shadow: none;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --primary: #38bdf8;
-      --red: #f43f5e;
+      --primary-bg: rgba(56, 189, 248, 0.14);
+      --red: #fb7185;
       --red-bg: rgba(244, 63, 94, 0.14);
-      --amber: #f59e0b;
+      --red-border: rgba(244, 63, 94, 0.35);
+      --amber: #fbbf24;
       --amber-bg: rgba(245, 158, 11, 0.14);
-      --green: #10b981;
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --green: #34d399;
       --green-bg: rgba(16, 185, 129, 0.14);
-      --radius: 14px;
-    }}
-    body.light {{
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0284c7;
-      --red-bg: rgba(244, 63, 94, 0.10);
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }}
     body {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 76px;
+      line-height: 1.48;
+      padding-bottom: 80px;
     }}
     .container {{ max-width: 1220px; margin: 0 auto; padding: 14px; }}
     header {{
       position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 18, 32, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }}
-    body.light header {{ background: rgba(255, 255, 255, 0.94); }}
+    body.dark header {{ background: rgba(11, 18, 32, 0.94); }}
     .header-inner {{
       max-width: 1220px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }}
-    .brand h1 {{ font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }}
+    .brand h1 {{ font-size: 16px; font-weight: 800; letter-spacing: -0.2px; color: var(--text); }}
     .brand p {{ font-size: 11px; color: var(--muted); margin-top: 2px; }}
     .header-actions {{ display: flex; gap: 8px; align-items: center; }}
     .btn {{
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: var(--shadow);
     }}
-    .btn-primary {{ background: var(--primary); border-color: var(--primary); color: #0b1220; }}
+    .btn-primary {{ background: var(--primary); border-color: var(--primary); color: #ffffff; }}
+
     .kpi-grid {{
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 16px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 14px;
     }}
     @media (min-width: 768px) {{ .kpi-grid {{ grid-template-columns: repeat(5, 1fr); }} }}
     .kpi-card {{
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px; display: flex; flex-direction: column; gap: 4px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow);
     }}
-    .kpi-label {{ font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }}
+    .kpi-label {{ font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; }}
     .kpi-val {{ font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }}
     .kpi-sub {{ font-size: 11px; color: var(--muted); }}
     .c-red {{ color: var(--red); }}
@@ -100,26 +120,43 @@ def build_web_app(data: dict) -> str:
     .c-green {{ color: var(--green); }}
     .c-primary {{ color: var(--primary); }}
 
+    .alert-summary-bar {{
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }}
+    .alert-stat {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; cursor: pointer; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      transition: transform 0.12s ease;
+    }}
+    .alert-stat:active {{ transform: scale(0.98); }}
+    .alert-stat.schedule {{ border-left: 4px solid var(--red); }}
+    .alert-stat.cost {{ border-left: 4px solid var(--amber); }}
+    .alert-stat.quality {{ border-left: 4px solid var(--purple); }}
+    .alert-stat .as-title {{ font-size: 11px; font-weight: 700; color: var(--muted); }}
+    .alert-stat .as-num {{ font-size: 18px; font-weight: 800; color: var(--text); }}
+
     .tabs-desktop {{
       display: none; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
     }}
     @media (min-width: 768px) {{ .tabs-desktop {{ display: flex; }} }}
     .tab-btn {{
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }}
-    .tab-btn.active {{ background: var(--primary); color: #0b1220; border-color: var(--primary); }}
+    .tab-btn.active {{ background: var(--primary); color: #ffffff; border-color: var(--primary); }}
 
     .bottom-nav {{
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px env(safe-area-inset-bottom, 6px);
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
     }}
     @media (min-width: 768px) {{ .bottom-nav {{ display: none; }} body {{ padding-bottom: 24px; }} }}
     .nav-item {{
       border: none; background: transparent; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10px; font-weight: 600; padding: 6px 2px; cursor: pointer;
+      font-size: 10px; font-weight: 700; padding: 5px 2px; cursor: pointer;
     }}
     .nav-item.active {{ color: var(--primary); }}
     .nav-icon {{ font-size: 17px; }}
@@ -127,66 +164,88 @@ def build_web_app(data: dict) -> str:
     .filters {{ display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; }}
     .pill {{
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
       white-space: nowrap; cursor: pointer;
     }}
-    .pill.active {{ background: var(--surface-2); color: var(--text); border-color: var(--primary); }}
+    .pill.active {{ background: var(--primary-bg); color: var(--primary); border-color: var(--primary); }}
+
+    .alerts-grid {{ display: grid; grid-template-columns: 1fr; gap: 10px; }}
+    @media (min-width: 900px) {{ .alerts-grid {{ grid-template-columns: repeat(2, 1fr); }} }}
+    .alert-card {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+    }}
+    .alert-card.critical {{ border-left: 4px solid var(--red); background: linear-gradient(90deg, var(--red-bg) 0%, var(--surface) 22%); }}
+    .alert-card.warning {{ border-left: 4px solid var(--amber); background: linear-gradient(90deg, var(--amber-bg) 0%, var(--surface) 22%); }}
+    .alert-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }}
+    .alert-cat {{ font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }}
+    .cat-schedule {{ background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }}
+    .cat-cost {{ background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }}
+    .cat-quality {{ background: var(--purple-bg); color: var(--purple); }}
+    .alert-proj {{ font-size: 12px; font-weight: 700; color: var(--primary); }}
+    .alert-title {{ font-size: 14px; font-weight: 800; color: var(--text); }}
+    .alert-detail {{ font-size: 12.5px; color: var(--muted); }}
+    .alert-action {{
+      font-size: 12px; font-weight: 600; color: var(--text);
+      background: var(--surface-2); border: 1px solid var(--border); padding: 7px 10px; border-radius: 8px; margin-top: 2px;
+    }}
 
     .projects-grid {{ display: grid; grid-template-columns: 1fr; gap: 12px; }}
     @media (min-width: 900px) {{ .projects-grid {{ grid-template-columns: repeat(2, 1fr); }} }}
     .card {{
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
     }}
     .card-head {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }}
-    .card-title {{ font-size: 15px; font-weight: 700; }}
-    .card-meta {{ font-size: 11px; color: var(--muted); margin-top: 2px; }}
+    .card-title {{ font-size: 15px; font-weight: 800; color: var(--text); }}
+    .card-meta {{ font-size: 11.5px; color: var(--muted); margin-top: 2px; }}
     .badge {{
       padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
     }}
-    .badge.high {{ background: var(--red-bg); color: var(--red); }}
-    .badge.medium {{ background: var(--amber-bg); color: var(--amber); }}
-    .badge.low {{ background: var(--green-bg); color: var(--green); }}
+    .badge.high {{ background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }}
+    .badge.medium {{ background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }}
+    .badge.low {{ background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }}
 
     .metrics-row {{
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      background: var(--surface-2); padding: 10px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); padding: 10px; border-radius: 10px;
     }}
-    .m-item span {{ display: block; font-size: 10px; color: var(--muted); }}
-    .m-item strong {{ font-size: 13px; font-weight: 700; }}
+    .m-item span {{ display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }}
+    .m-item strong {{ font-size: 13.5px; font-weight: 800; color: var(--text); }}
 
     .bar-wrap {{ margin-top: 2px; }}
-    .bar-label {{ display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; }}
-    .bar {{ height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }}
-    .bar > div {{ height: 100%; border-radius: 999px; background: var(--primary); }}
+    .bar-label {{ display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }}
+    .bar {{ height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
+    body.dark .bar {{ background: var(--surface-2); }}
+    .bar > div {{ height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #38bdf8); }}
 
-    .info-line {{ font-size: 12px; color: var(--text); }}
-    .info-line strong {{ color: var(--muted); font-weight: 600; }}
+    .info-line {{ font-size: 12.5px; color: var(--text); }}
+    .info-line strong {{ color: var(--muted); font-weight: 700; }}
     .actions-box {{
-      background: var(--surface-2); border-left: 3px solid var(--primary);
-      padding: 8px 10px; border-radius: 8px; font-size: 12px;
+      background: var(--primary-bg); border-left: 3px solid var(--primary);
+      padding: 9px 11px; border-radius: 8px; font-size: 12.5px;
     }}
     .actions-box ul {{ padding-left: 16px; margin-top: 4px; }}
     .actions-box li {{ margin-bottom: 3px; }}
 
     details {{ border-top: 1px dashed var(--border); padding-top: 8px; }}
-    summary {{ font-size: 12px; font-weight: 600; color: var(--primary); cursor: pointer; }}
-    .six-grid {{ display: grid; gap: 6px; margin-top: 8px; font-size: 12px; }}
-    .six-item {{ background: var(--surface-2); padding: 8px; border-radius: 8px; }}
+    summary {{ font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; }}
+    .six-grid {{ display: grid; gap: 6px; margin-top: 8px; font-size: 12.5px; }}
+    .six-item {{ background: var(--surface-2); border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; }}
     .six-item b {{ color: var(--primary); display: block; font-size: 11px; margin-bottom: 2px; }}
 
-    .table-wrap {{ overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
+    .table-wrap {{ overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
     th, td {{ padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }}
-    th {{ background: var(--surface-2); color: var(--muted); font-size: 11px; text-transform: uppercase; white-space: nowrap; }}
-    .tag {{ display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }}
+    th {{ background: var(--surface-2); color: var(--muted); font-size: 11px; text-transform: uppercase; white-space: nowrap; font-weight: 700; }}
+    .tag {{ display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }}
     .tag-released {{ background: var(--green-bg); color: var(--green); }}
     .tag-pending {{ background: var(--amber-bg); color: var(--amber); }}
     .tag-urgent {{ background: var(--red-bg); color: var(--red); }}
 
     .note-banner {{
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 10px 12px; font-size: 11.5px; color: var(--muted); margin-top: 14px;
+      padding: 11px 13px; font-size: 12px; color: var(--muted); margin-top: 14px; box-shadow: var(--shadow);
     }}
     .note-banner ul {{ padding-left: 16px; margin-top: 4px; }}
     .panel {{ display: none; }}
@@ -202,7 +261,7 @@ def build_web_app(data: dict) -> str:
       </div>
       <div class="header-actions">
         <a class="btn btn-primary" href="https://alliancevn.company/Account/PendingApprovals" target="_blank">ERP Duyệt (14)</a>
-        <button class="btn" onclick="document.body.classList.toggle('light')" title="Đổi giao diện Sáng/Tối">🌓</button>
+        <button class="btn" onclick="document.body.classList.toggle('dark')" title="Đổi giao diện Sáng/Tối">🌓</button>
       </div>
     </div>
   </header>
@@ -210,14 +269,27 @@ def build_web_app(data: dict) -> str:
   <div class="container">
     <div class="kpi-grid" id="kpiStrip"></div>
 
+    <div class="alert-summary-bar" id="alertSummaryBar"></div>
+
     <div class="tabs-desktop" id="desktopTabs">
-      <button class="tab-btn active" data-tab="projects">7 Dự Án</button>
-      <button class="tab-btn" data-tab="orders">Đặt Hàng ERP</button>
-      <button class="tab-btn" data-tab="approvals">Chờ Duyệt (14)</button>
-      <button class="tab-btn" data-tab="report">Báo Cáo 6 Mục</button>
+      <button class="tab-btn active" data-tab="alerts">🚨 Cảnh Báo (12)</button>
+      <button class="tab-btn" data-tab="projects">🏗️ 7 Dự Án</button>
+      <button class="tab-btn" data-tab="orders">📦 Đặt Hàng ERP</button>
+      <button class="tab-btn" data-tab="approvals">✅ Chờ Duyệt (14)</button>
+      <button class="tab-btn" data-tab="report">📝 Báo Cáo 6 Mục</button>
     </div>
 
-    <section id="tab-projects" class="panel active">
+    <section id="tab-alerts" class="panel active">
+      <div class="filters" id="alertFilters">
+        <button class="pill active" data-cat="all">Tất cả cảnh báo</button>
+        <button class="pill" data-cat="schedule">⏱️ Tiến độ</button>
+        <button class="pill" data-cat="cost">💰 Chi phí</button>
+        <button class="pill" data-cat="quality">🛡️ Chất lượng & ATLĐ</button>
+      </div>
+      <div class="alerts-grid" id="alertsGrid"></div>
+    </section>
+
+    <section id="tab-projects" class="panel">
       <div class="filters" id="riskFilters">
         <button class="pill active" data-risk="all">Tất cả (7)</button>
         <button class="pill" data-risk="high">🔴 Ưu tiên cao (2)</button>
@@ -277,9 +349,10 @@ def build_web_app(data: dict) -> str:
   </div>
 
   <nav class="bottom-nav" id="mobileTabs">
-    <button class="nav-item active" data-tab="projects"><span class="nav-icon">🏗️</span><span>7 Dự án</span></button>
+    <button class="nav-item active" data-tab="alerts"><span class="nav-icon">🚨</span><span>Cảnh báo</span></button>
+    <button class="nav-item" data-tab="projects"><span class="nav-icon">🏗️</span><span>7 Dự án</span></button>
     <button class="nav-item" data-tab="orders"><span class="nav-icon">📦</span><span>Đặt hàng</span></button>
-    <button class="nav-item" data-tab="approvals"><span class="nav-icon">✅</span><span>Duyệt (14)</span></button>
+    <button class="nav-item" data-tab="approvals"><span class="nav-icon">✅</span><span>Duyệt</span></button>
     <button class="nav-item" data-tab="report"><span class="nav-icon">📝</span><span>Báo cáo</span></button>
   </nav>
 
@@ -304,6 +377,48 @@ def build_web_app(data: dict) -> str:
         <div class="kpi-sub">${{x.sub}}</div>
       </div>
     `).join("");
+
+    const alerts = DATA.alerts || [];
+    const cntSchedule = alerts.filter(a => a.category === "schedule").length;
+    const cntCost = alerts.filter(a => a.category === "cost").length;
+    const cntQuality = alerts.filter(a => a.category === "quality").length;
+    document.getElementById("alertSummaryBar").innerHTML = `
+      <div class="alert-stat schedule" onclick="jumpAlert('schedule')">
+        <div><div class="as-title">⏱️ TIẾN ĐỘ</div><div class="as-num c-red">${{cntSchedule}}</div></div>
+      </div>
+      <div class="alert-stat cost" onclick="jumpAlert('cost')">
+        <div><div class="as-title">💰 CHI PHÍ</div><div class="as-num c-amber">${{cntCost}}</div></div>
+      </div>
+      <div class="alert-stat quality" onclick="jumpAlert('quality')">
+        <div><div class="as-title">🛡️ CHẤT LƯỢNG</div><div class="as-num" style="color:var(--purple)">${{cntQuality}}</div></div>
+      </div>
+    `;
+
+    let currentAlertCat = "all";
+    function renderAlerts() {{
+      const list = alerts.filter(a => currentAlertCat === "all" || a.category === currentAlertCat);
+      document.getElementById("alertsGrid").innerHTML = list.map(a => `
+        <div class="alert-card ${{a.severity}}">
+          <div class="alert-head">
+            <span class="alert-cat cat-${{a.category}}">${{a.category_label}} · ${{a.severity === 'critical' ? 'KHẨN CẤP' : 'CẢNH BÁO'}}</span>
+            <span class="alert-proj">${{a.project}}</span>
+          </div>
+          <div class="alert-title">${{a.title}}</div>
+          <div class="alert-detail">${{a.detail}}</div>
+          <div class="alert-action">👉 <b>Hành động:</b> ${{a.action}}</div>
+        </div>
+      `).join("");
+    }}
+    renderAlerts();
+
+    function jumpAlert(cat) {{
+      switchTab("alerts");
+      currentAlertCat = cat;
+      document.querySelectorAll("#alertFilters .pill").forEach(b =>
+        b.classList.toggle("active", b.dataset.cat === cat)
+      );
+      renderAlerts();
+    }}
 
     let currentRisk = "all";
     function renderProjects() {{
@@ -416,6 +531,14 @@ def build_web_app(data: dict) -> str:
     document.querySelectorAll("[data-tab]").forEach(btn =>
       btn.addEventListener("click", () => switchTab(btn.dataset.tab))
     );
+    document.querySelectorAll("#alertFilters .pill").forEach(btn =>
+      btn.addEventListener("click", () => {{
+        currentAlertCat = btn.dataset.cat;
+        document.querySelectorAll("#alertFilters .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAlerts();
+      }})
+    );
     document.querySelectorAll("#riskFilters .pill").forEach(btn =>
       btn.addEventListener("click", () => {{
         currentRisk = btn.dataset.risk;
@@ -447,51 +570,37 @@ def build_web_app(data: dict) -> str:
 
 def build_email_digest(data: dict) -> str:
     k = data["kpi_summary"]
-    rows = []
-    badge_styles = {
-        "high": "background:#ffe4e6;color:#be123c;",
-        "medium": "background:#fef3c7;color:#b45309;",
-        "low": "background:#d1fae5;color:#047857;",
-    }
-    for p in data["projects"]:
-        tender = f"{p['erp']['tender_value_b']:.1f} tỷ" if p["erp"]["tender_value_b"] is not None else "Chưa mở mã"
-        pct = f"{p['erp']['completion_pct']}%" if p["erp"]["completion_pct"] is not None else "—"
-        bstyle = badge_styles.get(p["risk"], "")
-        rows.append(f"""
-        <tr>
-          <td style="padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
-            <div style="font-weight:700;color:#0f172a;font-size:13px;">{p['name']}</div>
-            <div style="font-size:11px;color:#64748b;margin-top:2px;">{', '.join(p['codes'])} · Hạn: {p['handover_deadline']}</div>
-            <span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;{bstyle}">{p['risk_label']}</span>
-          </td>
-          <td style="padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top;font-size:12px;white-space:nowrap;">
-            <b>{tender}</b><br><span style="color:#0284c7;">ERP: {pct}</span>
-          </td>
-          <td style="padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top;font-size:12px;color:#334155;">
-            <b>Việc gấp:</b> {p['actions'][0]}<br>
-            <span style="color:#64748b;font-size:11px;">CN: {p['t12_metrics']['labor_pct_detail']}</span>
-          </td>
-        </tr>""")
-
+    alerts = data.get("alerts", [])
+    alert_items = []
+    for a in alerts:
+        color = "#dc2626" if a["severity"] == "critical" else "#d97706"
+        bg = "#fef2f2" if a["severity"] == "critical" else "#fffbeb"
+        alert_items.append(
+            f'<div style="background:{bg};border-left:4px solid {color};padding:8px 10px;margin-bottom:8px;font-size:12px;">'
+            f'<b style="color:{color};">[{a["category_label"]}] {a["project"]}:</b> {a["title"]}<br>'
+            f'<span style="color:#334155;">👉 {a["action"]}</span></div>'
+        )
     return f"""<!DOCTYPE html>
 <html lang="vi">
-<body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<body style="margin:0;padding:0;background:#f3f6fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;">
-    <div style="background:#0f172a;color:#ffffff;padding:18px 20px;">
+    <div style="background:#0284c7;color:#ffffff;padding:18px 20px;">
       <div style="font-size:18px;font-weight:800;">📊 PD Command Dashboard — {data['meta']['report_date']}</div>
-      <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Tổng hợp tự động từ ERP Alliance · Gmail · KPI ({data['meta']['updated_at']})</div>
+      <div style="font-size:12px;color:#e0f2fe;margin-top:4px;">Tổng hợp từ Alliance ERP · Gmail · KPI ({data['meta']['updated_at']})</div>
     </div>
-
     <div style="padding:16px 20px;">
+      <div style="text-align:center;margin-bottom:16px;">
+        <a href="{LIVE_URL}" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:10px;">📱 Mở Dashboard trực tuyến trên điện thoại →</a>
+      </div>
       <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:16px;">
         <tr>
           <td width="33%" style="padding:8px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;">
             <div style="font-size:10px;color:#64748b;font-weight:700;">SLTH / SLNT T12</div>
-            <div style="font-size:16px;font-weight:800;color:#be123c;margin-top:2px;">{k['slth_pct']}% / {k['slnt_pct']}%</div>
+            <div style="font-size:16px;font-weight:800;color:#dc2626;margin-top:2px;">{k['slth_pct']}% / {k['slnt_pct']}%</div>
           </td>
           <td width="33%" style="padding:8px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;">
             <div style="font-size:10px;color:#64748b;font-weight:700;">LƯƠNG CN (≤12%)</div>
-            <div style="font-size:16px;font-weight:800;color:#b45309;margin-top:2px;">{k['labor_cost_pct']}%</div>
+            <div style="font-size:16px;font-weight:800;color:#d97706;margin-top:2px;">{k['labor_cost_pct']}%</div>
           </td>
           <td width="33%" style="padding:8px;background:#f8fafc;border:1px solid #e2e8f0;text-align:center;">
             <div style="font-size:10px;color:#64748b;font-weight:700;">ERP CHỜ DUYỆT</div>
@@ -499,29 +608,8 @@ def build_email_digest(data: dict) -> str:
           </td>
         </tr>
       </table>
-
-      <div style="background:#fff1f2;border-left:4px solid #e11d48;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#881337;">
-        <b>⚡ Cần xử lý ngay trên ERP:</b> 01 Đơn hàng Nhà máy chờ duyệt <b>DA26041.001.N-DH79</b> (Sonasea Public) + <b>13 phiếu OT</b>.
-        <a href="https://alliancevn.company/Account/PendingApprovals" style="color:#0284c7;font-weight:700;">Mở ERP duyệt ngay →</a>
-      </div>
-
-      <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #e2e8f0;">
-        <thead>
-          <tr style="background:#f8fafc;">
-            <th style="padding:8px 10px;text-align:left;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0;">Dự án</th>
-            <th style="padding:8px 10px;text-align:left;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0;">ERP</th>
-            <th style="padding:8px 10px;text-align:left;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0;">Trọng tâm điều hành</th>
-          </tr>
-        </thead>
-        <tbody>
-          {''.join(rows)}
-        </tbody>
-      </table>
-
-      <div style="margin-top:16px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11px;color:#475569;">
-        <b>📎 Đính kèm:</b> File <code>index.html</code> (PD Command Dashboard đầy đủ, mở trực tiếp trên điện thoại hoặc máy tính để xem 4 tab: 7 Dự án, Đặt hàng ERP, 14 mục chờ duyệt, Báo cáo 6 mục).<br>
-        <b>Ghi chú:</b> Hạn bàn giao Sailing đã cập nhật <b>Giữa tháng 03/2027</b>; các biên bản phạt tạm ghi nhận tính sau.
-      </div>
+      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">🚨 CẢNH BÁO TIẾN ĐỘ · CHI PHÍ · CHẤT LƯỢNG</div>
+      {''.join(alert_items)}
     </div>
   </div>
 </body>
