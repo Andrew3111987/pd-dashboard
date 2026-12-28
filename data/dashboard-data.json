@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "title": "PD Command Dashboard — 7 Dự Án",
+    "director": "Nguyễn Tuấn Anh (PD)",
+    "updated_at": "2026-12-28 15:45 +07:00",
+    "report_date": "2026-12-28",
+    "sources": [
+      "Alliance ERP (alliancevn.company)",
+      "Gmail (andrew3111987@gmail.com)",
+      "KPI T12.2026 (tạm tính đến 27/12/2026)"
+    ],
+    "notes": [
+      "Hạn bàn giao Sailing Hạ Long đã cập nhật theo xác nhận GĐDA: Giữa tháng 03/2027.",
+      "Các biên bản xử phạt (Sonasea 860,5tr; Sailing 2 TB BIM Group) tạm ghi nhận, tính khấu trừ sau.",
+      "Số liệu SLTH/SLNT T12 theo BCT Tuần 3 PTC (lũy kế 30/11–20/12); Lương CN theo kỳ 11/11–10/12."
+    ]
+  },
+  "kpi_summary": {
+    "self_score": 4.82,
+    "framework_score": 3.90,
+    "slth_plan_b": 173.72,
+    "slth_actual_b": 30.60,
+    "slth_pct": 17.6,
+    "slnt_plan_b": 116.38,
+    "slnt_actual_b": 48.70,
+    "slnt_pct": 41.9,
+    "labor_cost_pct": 14.3,
+    "labor_target_pct": 12.0,
+    "pending_approvals_count": 14,
+    "erp_total_tender_7_projects_b": 1194.34
+  },
+  "projects": [
+    {
+      "id": "sonasea",
+      "name": "Sonasea Premier Nha Trang",
+      "codes": ["DA26036", "DA26041"],
+      "client": "CEO Group (BQLDA CEO Nha Trang)",
+      "stage": "Thi công nước rút",
+      "risk": "high",
+      "risk_label": "Rủi ro cao",
+      "handover_deadline": "30/12/2026 (cần chốt văn bản gia hạn với CĐT)",
+      "erp": {
+        "tender_value_b": 180.32,
+        "output_value_b": 85.56,
+        "completion_pct": 47.4,
+        "sub_packages": [
+          {"code": "DA26036", "name": "Hotel & Bungalow", "tender_b": 82.58, "output_b": 50.35, "pct": 60.97, "budget_b": 64.43, "factory_budget_b": 25.72},
+          {"code": "DA26041", "name": "Khu Public", "tender_b": 97.74, "output_b": 35.21, "pct": 36.03, "budget_b": 55.67, "factory_budget_b": 16.09}
+        ]
+      },
+      "t12_metrics": {
+        "slth_plan_b": 108.46,
+        "slth_actual_b": 11.79,
+        "slth_pct": 10.9,
+        "slnt_plan_b": 64.00,
+        "slnt_actual_b": 28.00,
+        "slnt_pct": 43.8,
+        "labor_pct_detail": "Hotel: 19.3% (vượt chuẩn 12%) | Public: 7.8%"
+      },
+      "manpower_today": {
+        "bch": null,
+        "workers": null,
+        "sub": null,
+        "note": "Chưa hiện ở trang 1 ERP 28/12; theo BB 24/12: 165/260 người (thiếu 95 người)"
+      },
+      "six_points": {
+        "progress": "Chậm các khu Prefunction, BGL10–16, Bungalow dãy 4, Yoga/Gym, sơn trần T4.",
+        "output": "Hotel: SLTH 5,70/42,93 tỷ (13,3%), SLNT 13,5/25 tỷ (54%). Public: SLTH 6,09/65,53 tỷ (9,3%), SLNT 14,5/39 tỷ (37,2%).",
+        "shop_sample": "Cần bám sát vật tư hoàn thiện đá quầy ADD và các mục phát sinh còn vướng.",
+        "orders": "Đang có 01 ĐH Nhà máy chờ GĐDA duyệt trên ERP: DA26041.001.N-DH79 (Nguyễn Đức Đạt gửi 25/12).",
+        "payment_vo": "Tập trung đẩy hồ sơ nghiệm thu Public & Hotel; 16 BB xử phạt (860,5tr) tạm ghi nhận tính sau.",
+        "issues": "Thiếu nhân lực so với cam kết CĐT; lỗi ATLĐ/VSLĐ (vệ sinh, che chắn, rượu bia/hút thuốc); cần duyệt gấp DH79."
+      },
+      "actions": [
+        "Duyệt ngay đơn hàng nhà máy DA26041.001.N-DH79 trên ERP",
+        "Chốt lại biểu đồ quân số & hạn bàn giao chính thức với BQLDA CEO",
+        "Siết kỷ luật ATLĐ/VSLĐ tại công trường, chặn phát sinh BB mới"
+      ]
+    },
+    {
+      "id": "sailing",
+      "name": "Sailing Club Hạ Long (104 Villas)",
+      "codes": ["DA25328"],
+      "client": "BIM Group (QNSV)",
+      "stage": "Thi công đại trà",
+      "risk": "high",
+      "risk_label": "Cần kiểm soát chặt",
+      "handover_deadline": "Giữa tháng 03/2027 (đã xác nhận GĐDA)",
+      "erp": {
+        "tender_value_b": 336.00,
+        "output_value_b": 147.45,
+        "completion_pct": 43.88,
+        "sub_packages": [
+          {"code": "DA25328", "name": "ID 104 Villas", "tender_b": 336.00, "output_b": 147.45, "pct": 43.88, "budget_b": 231.58, "factory_budget_b": 106.95}
+        ]
+      },
+      "t12_metrics": {
+        "slth_plan_b": 61.86,
+        "slth_actual_b": 13.99,
+        "slth_pct": 22.6,
+        "slnt_plan_b": 46.22,
+        "slnt_actual_b": 8.27,
+        "slnt_pct": 17.9,
+        "labor_pct_detail": "18.8% (vượt chuẩn 12%); NS CN phát hành 14,10 tỷ (13,2% NS NM) vs ERP 9,7%"
+      },
+      "manpower_today": {
+        "bch": 16,
+        "workers": 149,
+        "sub": 84,
+        "note": "ERP 28/12: 16 BCH + 151 công nhật (149 ALC) + 84 NTP = 235 người (lưu ý ô NTP trên ERP đang nhập 0, chỉ ghi ở ghi chú)"
+      },
+      "six_points": {
+        "progress": "Hạn bàn giao mục tiêu giữa T3/2027; trong T12 đã nhận 2 TB nhắc tiến độ tuần của BIM (16/12 & 21/12).",
+        "output": "Lũy kế ERP 147,45/336 tỷ (43,88%). Riêng T12 (đến 20/12): SLTH 22,6%, SLNT 17,9% — cần đẩy mạnh nghiệm thu cuốn chiếu.",
+        "shop_sample": "Tiếp tục xử lý RFA-SD BIM và các điều chỉnh trần/tường/sàn (PMI.16).",
+        "orders": "ERP vừa Release 2 Site Order thầu phụ PMI.16 (Tổ đội Chiến 172,2tr; Hải Khánh 356,7tr). Đang có 11 phiếu OT chờ GĐDA duyệt.",
+        "payment_vo": "2 TB phạt tuần BIM Group tạm ghi nhận tính sau; cần đẩy nghiệm thu để tăng dòng tiền.",
+        "issues": "Tỷ lệ công nhật cao (151 người) đẩy lương CN lên 18,8%; tồn đọng 11 phiếu OT chưa duyệt trên ERP; nhập thiếu số NTP trên form ERP."
+      },
+      "actions": [
+        "Rà soát và xử lý 11 phiếu Overtime (OT) chờ duyệt trên ERP",
+        "Chuyển dịch từ công nhật sang giao khoán theo căn Villa để kéo lương CN về ≤12%",
+        "Chấn chỉnh thư ký công trường nhập đúng cột Subcontractor trên ERP"
+      ]
+    },
+    {
+      "id": "tienbo",
+      "name": "Tiến Bộ Plaza BP15 (Mockup + Đại trà)",
+      "codes": ["DA24136", "DA26136"],
+      "client": "CĐT / TVQLDA Turner",
+      "stage": "Mock-up & Bắt đầu đại trà",
+      "risk": "medium",
+      "risk_label": "Theo dõi chặt",
+      "handover_deadline": "Theo tiến độ Turner BP15",
+      "erp": {
+        "tender_value_b": 202.34,
+        "output_value_b": 40.36,
+        "completion_pct": 19.94,
+        "sub_packages": [
+          {"code": "DA24136", "name": "BP15 Mockup + Đại trà", "tender_b": 202.34, "output_b": 40.36, "pct": 19.94, "budget_b": 143.34, "factory_budget_b": 61.95}
+        ]
+      },
+      "t12_metrics": {
+        "slth_plan_b": null,
+        "slth_actual_b": null,
+        "slth_pct": null,
+        "slnt_plan_b": null,
+        "slnt_actual_b": null,
+        "slnt_pct": null,
+        "labor_pct_detail": "NS CN ERP 8,61 tỷ = 13,9% NS NM (đã cao hơn mốc chuẩn 12%)"
+      },
+      "manpower_today": {
+        "bch": 1,
+        "workers": 49,
+        "sub": 53,
+        "note": "ERP 28/12: 1 BCH + 1 EHS + 49 CN Alliance + 53 NTP = 104 người"
+      },
+      "six_points": {
+        "progress": "Đã hoàn thành 19,94% trên ERP (40,36/202,34 tỷ); đang đẩy mạnh đặt hàng đại trà T5, T6.",
+        "output": "Sản lượng lũy kế ERP đạt 40,36 tỷ (764 Parent Lines).",
+        "shop_sample": "Cần khóa dứt điểm chi tiết Mock-up với Turner trước khi bung sản xuất toàn bộ các tầng trên.",
+        "orders": "Hôm nay 28/12 ERP vừa Release 4 Factory Order lớn cho T5,6: 164 tủ đầu giường (1,45 tỷ), 46 tủ máy giặt (854tr), 30 tủ giày (483tr), 17 tủ kho (172tr) — tổng 2,96 tỷ.",
+        "payment_vo": "Theo dõi chặt PL HĐ 02 (EX24136) và tiến độ thanh toán theo mốc Turner.",
+        "issues": "NS nhân công ERP đã là 13,9% (>12%); BCH hiện ghi nhận trên ERP chỉ 1 người so với 102 công nhân/NTP — cần kiểm tra định biên giám sát."
+      },
+      "actions": [
+        "Kiểm tra kế hoạch sản xuất Nhà máy cho 4 đơn hàng T5,6 vừa Release (2,96 tỷ)",
+        "Rà soát định biên BCH/giám sát tại công trường (hiện ERP báo 1 BCH / 102 CN+NTP)",
+        "Tối ưu giao khoán lắp đặt để kéo chi phí nhân công từ 13,9% xuống ≤12%"
+      ]
+    },
+    {
+      "id": "hotram",
+      "name": "Hyatt Regency Hồ Tràm (4 gói)",
+      "codes": ["DA26059", "DA25261", "DA25068", "DA24063"],
+      "client": "IFF / Hyatt Regency Hồ Tràm",
+      "stage": "Hoàn thiện gói cũ & Triển khai Facility",
+      "risk": "medium",
+      "risk_label": "Cảnh báo chi phí CN",
+      "handover_deadline": "Theo từng gói (Public/BOH/26 Suites hoàn thiện; Facility mới)",
+      "erp": {
+        "tender_value_b": 68.25,
+        "output_value_b": 13.41,
+        "completion_pct": 19.6,
+        "sub_packages": [
+          {"code": "DA26059", "name": "Facilities (mới)", "tender_b": 34.50, "output_b": 0.57, "pct": 1.66, "budget_b": 25.09, "factory_budget_b": 10.20},
+          {"code": "DA25261", "name": "26 căn Suites", "tender_b": 33.75, "output_b": 12.83, "pct": 38.03, "budget_b": 24.82, "factory_budget_b": 8.50},
+          {"code": "DA25068", "name": "BOH", "tender_b": 0, "output_b": 0, "pct": 0, "budget_b": 15.73, "factory_budget_b": 0.93},
+          {"code": "DA24063", "name": "Public", "tender_b": 0, "output_b": 0, "pct": 0, "budget_b": 23.59, "factory_budget_b": 8.37}
+        ]
+      },
+      "t12_metrics": {
+        "slth_plan_b": null,
+        "slth_actual_b": null,
+        "slth_pct": null,
+        "slnt_plan_b": null,
+        "slnt_actual_b": null,
+        "slnt_pct": null,
+        "labor_pct_detail": "Public: 23,8% | BOH phát hành: 30,4% (vượt ERP 17,9%) | 26 Suites: 14,0% | Facility ERP: 10,8%"
+      },
+      "manpower_today": {
+        "bch": 17,
+        "workers": 67,
+        "sub": 8,
+        "note": "ERP 28/12 tổng 4 gói: Public (5 BCH, 21 CN, 2 NTP), BOH (6 BCH, 24 CN, 4 NTP), 26 Suites (6 BCH, 16 CN, 2 NTP), Facility (6 CN)"
+      },
+      "six_points": {
+        "progress": "26 Suites đạt 38,03% trên ERP; Facility mới khởi động đạt 1,66%.",
+        "output": "Lũy kế ERP 2 gói có Tender Value đạt 13,41/68,25 tỷ.",
+        "shop_sample": "Đẩy nhanh duyệt vật tư & shop cho gói Facility (DA26059) để kịp tiến độ đặt hàng.",
+        "orders": "ERP vừa Release 2 Site Order cho Facility: Vinyl Camp Hyatt (124,1tr) và Vẽ tranh cá Beach Restaurant (25,9tr).",
+        "payment_vo": "Cần rà soát chốt quyết toán và tách phát sinh nhân công ở 2 gói Public & BOH.",
+        "issues": "Tỷ lệ NS nhân công ở Public (23,8%) và BOH (30,4%) vượt ngưỡng nghiêm trọng — cần khóa chặt trước khi lan sang gói Facility."
+      },
+      "actions": [
+        "Kiểm soát chặt định mức nhân công cho gói Facility (giữ ≤10,8% theo ERP)",
+        "Rà soát giải trình vượt NS nhân công gói BOH (30,4%) & Public (23,8%) với PTC",
+        "Đẩy tiến độ nghiệm thu 26 căn Suites (hiện 38,03%)"
+      ]
+    },
+    {
+      "id": "odc",
+      "name": "ODC Quận 1 (BRG Oriental Complex)",
+      "codes": ["DA25447"],
+      "client": "BRG Group",
+      "stage": "Hoàn thiện & Xử lý Defect",
+      "risk": "low",
+      "risk_label": "Tốt / Điểm sáng",
+      "handover_deadline": "Đang hoàn thiện bàn giao & quyết toán",
+      "erp": {
+        "tender_value_b": 23.54,
+        "output_value_b": 0.00,
+        "completion_pct": 0.0,
+        "sub_packages": [
+          {"code": "DA25447", "name": "Nội thất đại trà T2–T7", "tender_b": 23.54, "output_b": 0.00, "pct": 0.0, "budget_b": 24.45, "factory_budget_b": 9.74}
+        ]
+      },
+      "t12_metrics": {
+        "slth_plan_b": 2.06,
+        "slth_actual_b": 4.83,
+        "slth_pct": 234.5,
+        "slnt_plan_b": 3.41,
+        "slnt_actual_b": 6.23,
+        "slnt_pct": 182.5,
+        "labor_pct_detail": "9.9% (đạt chuẩn <12%); NS CN phát hành 13,6% vs ERP 10,4%"
+      },
+      "manpower_today": {
+        "bch": 7,
+        "workers": 22,
+        "sub": 4,
+        "note": "ERP 28/12: 7 BCH + 22 CN Alliance + 4 NTP = 33 người"
+      },
+      "six_points": {
+        "progress": "Vượt kế hoạch tháng 12, được đại diện BRG khen đẹp ngày 22/12.",
+        "output": "T12 đạt 234,5% SLTH (4,83 tỷ) và 182,5% SLNT (6,23 tỷ). Lưu ý: sản lượng trên ERP Tender Dashboard chưa cập nhật (đang hiện 0).",
+        "shop_sample": "Chỉ còn các hạng mục phát sinh VO09, VO14 (thay đổi thiết kế tầng 1).",
+        "orders": "ERP có 1 Site Order đang Pending (QS25447.004.C-DH08: gạch nâu VO09 – 4,14tr) và 2 Site Order đá vừa Release (48,5tr).",
+        "payment_vo": "Tập trung hồ sơ phát sinh VO09/VO14 và chốt quyết toán thu tiền.",
+        "issues": "Xử lý dứt điểm defect Inox để không kéo dài chi phí nhân công; cập nhật sản lượng lên ERP."
+      },
+      "actions": [
+        "Đóng dứt điểm danh sách Defect Inox và chốt nghiệm thu bàn giao với BRG",
+        "Duyệt Site Order gạch VO09 (4,14tr) và kiểm tra 2 phiếu OT chờ duyệt",
+        "Cập nhật sản lượng đã thực hiện lên ERP Tender Dashboard"
+      ]
+    },
+    {
+      "id": "westin",
+      "name": "Westin (269 Kim Mã)",
+      "codes": ["Chưa mở mã ERP"],
+      "client": "BRG Group (BQLDA 269 Kim Mã)",
+      "stage": "Phòng mẫu (MUR) & Chuẩn bị nhân sự",
+      "risk": "medium",
+      "risk_label": "Giai đoạn chuẩn bị",
+      "handover_deadline": "Nộp lại VLHT phòng mẫu trước 29/12/2026; huy động QS/QC sau Tết AL",
+      "erp": {
+        "tender_value_b": null,
+        "output_value_b": null,
+        "completion_pct": null,
+        "sub_packages": []
+      },
+      "t12_metrics": {
+        "slth_plan_b": null,
+        "slth_actual_b": null,
+        "slth_pct": null,
+        "slnt_plan_b": null,
+        "slnt_actual_b": null,
+        "slnt_pct": null,
+        "labor_pct_detail": "Chưa phát sinh thi công đại trà"
+      },
+      "manpower_today": {
+        "bch": null,
+        "workers": null,
+        "sub": null,
+        "note": "Đang tuyển/điều phối QSL (Trần Ngọc Khanh), QAQC (Trần Đức Long) sau Tết AL; QS Nguyễn Tiến Cương rút về T3/2027"
+      },
+      "six_points": {
+        "progress": "Đang triển khai MUR (phòng mẫu) và hoàn thiện hồ sơ HĐ thi công hoàn thiện.",
+        "output": "Chưa ghi nhận sản lượng đại trà trên ERP.",
+        "shop_sample": "GẤP: Khối QHTK1 BRG đã duyệt VLHT phòng mẫu 24/12, yêu cầu điều chỉnh và nộp lại vật liệu chưa đạt trước thứ Ba 29/12/2026.",
+        "orders": "Chưa mở mã đặt hàng đại trà trên ERP.",
+        "payment_vo": "Đang làm việc với QS BRG về HĐ thi công hoàn thiện & CV số 42.",
+        "issues": "Cần chốt sớm kết quả phỏng vấn QSL/QAQC để tránh hụt nhân sự khi bước vào thi công sau Tết AL."
+      },
+      "actions": [
+        "Kiểm tra nộp lại đầy đủ VLHT phòng mẫu chưa đạt cho BRG QHTK1 trước 29/12/2026",
+        "Chốt danh mục Material List không bỏ sót hạng mục nào",
+        "Đôn đốc HCNS/P.QS chốt phỏng vấn QSL & QAQC cho Westin"
+      ]
+    },
+    {
+      "id": "sofitel",
+      "name": "Sofitel Diamond Crown Hải Phòng (BP21)",
+      "codes": ["Chưa mở mã ERP"],
+      "client": "DOJILAND / TVQLDA Turner",
+      "stage": "Kick-off (25/12/2026)",
+      "risk": "medium",
+      "risk_label": "Khởi động dự án lớn",
+      "handover_deadline": "210 ngày từ LOA + duyệt VL/Shop + bàn giao MB (Mốc Lift Lobby B1–B3 cho ACCOR cuối T5/2027)",
+      "erp": {
+        "tender_value_b": 283.88,
+        "output_value_b": 0.0,
+        "completion_pct": 0.0,
+        "sub_packages": [
+          {"code": "BP21", "name": "Hoàn thiện CHDV, hành lang, sảnh thang máy T6–T24 (trừ T13)", "tender_b": 283.88, "output_b": 0, "pct": 0, "budget_b": null, "factory_budget_b": null}
+        ]
+      },
+      "t12_metrics": {
+        "slth_plan_b": null,
+        "slth_actual_b": null,
+        "slth_pct": null,
+        "slnt_plan_b": null,
+        "slnt_actual_b": null,
+        "slnt_pct": null,
+        "labor_pct_detail": "Chưa thi công — thiết lập định mức ≤12% ngay từ đầu"
+      },
+      "manpower_today": {
+        "bch": null,
+        "workers": null,
+        "sub": null,
+        "note": "Cần nộp sơ đồ tổ chức, hồ sơ nhân sự chủ chốt & bố trí đại diện công trường trong tuần tới"
+      },
+      "six_points": {
+        "progress": "Vừa Kick-off ngày 25/12/2026; phải nộp Tiến độ tổng thể trong 07 ngày (hạn 01/01/2027) và kế hoạch Lift Lobby B1–B3.",
+        "output": "Giá trị trúng thầu: 283,88 tỷ VNĐ (chưa mở mã trên ERP).",
+        "shop_sample": "Nộp Submittal Schedule, mượn mẫu, triển khai Combined Drawing & trình duyệt song song thương thảo HĐ.",
+        "orders": "Lập Procurement Schedule & danh mục Long Lead Items; phản hồi Turner bằng email về khả năng đặt hàng trước khi ký HĐ/nhận tạm ứng.",
+        "payment_vo": "Điều khoản tốt: Tạm ứng 20%, VL về CT 70–80%, lắp đặt 90%, bảo hành 24 tháng. Khẩn trương thương thảo ký HĐ trong tuần tới.",
+        "issues": "Khối lượng hồ sơ đầu kỳ với Turner/Procore rất nhiều; cần chốt định biên QS/QC (đang điều phối nhân sự Thanh qua Sofitel)."
+      },
+      "actions": [
+        "Hoàn tất thương thảo ký HĐ với anh Hà (DOJILAND) & làm bảo lãnh thu 20% tạm ứng (~56,8 tỷ)",
+        "Nộp danh sách nhân sự lập Procore, Tiến độ tổng thể, Submittal & Long Lead Items trước 01/01/2027",
+        "Lập kế hoạch phối hợp Lift Lobby B1–B3 với GEE (BP22) đảm bảo mốc ACCOR cuối T5/2027"
+      ]
+    }
+  ],
+  "pending_approvals": [
+    {"doc_no": "6742", "type": "Domestic Factory Order", "title": "DA26041.001.N-DH79 (Sonasea Public)", "sender": "NGUYỄN ĐỨC ĐẠT", "created": "2026-12-25 09:23", "priority": "urgent"},
+    {"doc_no": "6759", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00129", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-25 14:00", "priority": "normal"},
+    {"doc_no": "6700", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00389", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-23 16:35", "priority": "normal"},
+    {"doc_no": "6575", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00361", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-18 17:00", "priority": "normal"},
+    {"doc_no": "6540", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00347", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-17 16:26", "priority": "normal"},
+    {"doc_no": "6525", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00340", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-16 17:30", "priority": "normal"},
+    {"doc_no": "6481", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00329", "sender": "VÕ NGUYỄN LÊ VY", "created": "2026-12-15 18:22", "priority": "normal"},
+    {"doc_no": "6477", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00327", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-15 17:14", "priority": "normal"},
+    {"doc_no": "6451", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00268", "sender": "VÕ NGUYỄN LÊ VY", "created": "2026-12-15 07:59", "priority": "normal"},
+    {"doc_no": "6446", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00323", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-14 18:29", "priority": "normal"},
+    {"doc_no": "6388", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00311", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-11 16:57", "priority": "normal"},
+    {"doc_no": "6359", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00306", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-10 17:02", "priority": "normal"},
+    {"doc_no": "6328", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00280", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-09 17:45", "priority": "normal"},
+    {"doc_no": "6205", "type": "Overtime - OT", "title": "Overtime Register SOT-2026-00243", "sender": "TRẦN THỊ VIỆT TRINH", "created": "2026-12-04 19:48", "priority": "normal"}
+  ],
+  "recent_orders": [
+    {"kind": "Factory", "status": "Released", "project": "DA24136", "project_short": "Tiến Bộ BP15", "order_no": "EX24136.001.N-DH08", "desc": "T5,6: 164 Tủ đầu giường", "amount_m": 1453.11, "date": "28/12/2026"},
+    {"kind": "Factory", "status": "Released", "project": "DA24136", "project_short": "Tiến Bộ BP15", "order_no": "DA24136.002.N-DH77", "desc": "T5,6: 46 tủ máy giặt", "amount_m": 853.97, "date": "28/12/2026"},
+    {"kind": "Factory", "status": "Released", "project": "DA24136", "project_short": "Tiến Bộ BP15", "order_no": "DA24136.002.N-DH75", "desc": "T5,6: 30 tủ giày", "amount_m": 482.79, "date": "28/12/2026"},
+    {"kind": "Factory", "status": "Released", "project": "DA24136", "project_short": "Tiến Bộ BP15", "order_no": "DA24136.002.N-DH76", "desc": "T5,6: 17 tủ kho", "amount_m": 172.13, "date": "28/12/2026"},
+    {"kind": "Site (Sub)", "status": "Released", "project": "DA25328", "project_short": "Sailing HL", "order_no": "EX25328.011.C-DH02", "desc": "Điều chỉnh TCSN nhà thầu Hải Khánh (PMI.16)", "amount_m": 356.71, "date": "Gần đây"},
+    {"kind": "Site (Sub)", "status": "Released", "project": "DA25328", "project_short": "Sailing HL", "order_no": "EX25328.011.C-DH03", "desc": "Điều chỉnh TCSN Tổ đội Chiến (PMI.16)", "amount_m": 172.20, "date": "Gần đây"},
+    {"kind": "Site (Mat)", "status": "Released", "project": "DA26059", "project_short": "Hồ Tràm Facility", "order_no": "DA26059.001.C-DH24", "desc": "Camp Hyatt - Vinyl CH-VN02", "amount_m": 124.13, "date": "Gần đây"},
+    {"kind": "Site (Sub)", "status": "Released", "project": "DA25447", "project_short": "ODC Q1", "order_no": "DA25447.002.C-DH25", "desc": "Thầu phụ cung cấp & lắp đặt đá bàn nước", "amount_m": 45.00, "date": "Gần đây"},
+    {"kind": "Site (Sub)", "status": "Released", "project": "DA26059", "project_short": "Hồ Tràm Facility", "order_no": "DA26059.001.C-DH25", "desc": "Beach Restaurant - Vẽ tranh cá BR-GP01", "amount_m": 25.89, "date": "Gần đây"},
+    {"kind": "Site (Mat)", "status": "Pending", "project": "DA25447", "project_short": "ODC Q1", "order_no": "QS25447.004.C-DH08", "desc": "Đặt hàng gạch nâu 600x1200mm (VO09)", "amount_m": 4.14, "date": "Chờ duyệt"},
+    {"kind": "Site (Sub)", "status": "Released", "project": "DA25447", "project_short": "ODC Q1", "order_no": "QS25447.010.C-DH08", "desc": "Đá tủ Vanity WC nữ tầng 1 (VO14)", "amount_m": 3.47, "date": "Gần đây"}
+  ]
+}
