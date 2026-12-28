@@ -103,6 +103,31 @@ def build_web_app(data: dict) -> str:
       box-shadow: var(--shadow);
     }}
     .btn-primary {{ background: var(--primary); border-color: var(--primary); color: #ffffff; }}
+    .btn-refresh {{ background: var(--green-bg); border-color: var(--green-border); color: var(--green); }}
+    .btn-refresh.spinning {{ opacity: 0.7; pointer-events: none; }}
+    .toast {{
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 90;
+      background: #0f172a; color: #ffffff; padding: 9px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; box-shadow: 0 6px 20px rgba(15,23,42,0.22);
+      display: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }}
+    .modal-backdrop {{
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 80;
+      display: none; align-items: flex-end; justify-content: center;
+    }}
+    @media (min-width: 768px) {{ .modal-backdrop {{ align-items: center; }} }}
+    .modal-backdrop.open {{ display: flex; }}
+    .modal-sheet {{
+      background: var(--surface); border: 1px solid var(--border);
+      width: 100%; max-width: 440px; border-radius: 18px 18px 0 0; padding: 18px 16px 24px;
+      box-shadow: 0 -8px 30px rgba(15,23,42,0.18); display: flex; flex-direction: column; gap: 10px;
+    }}
+    @media (min-width: 768px) {{ .modal-sheet {{ border-radius: 16px; }} }}
+    .modal-title {{ font-size: 15px; font-weight: 800; color: var(--text); }}
+    .modal-sub {{ font-size: 12px; color: var(--muted); }}
+    .sheet-btn {{
+      width: 100%; justify-content: center; padding: 11px 14px; font-size: 13px; border-radius: 12px;
+    }}
 
     .kpi-grid {{
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 14px;
@@ -260,11 +285,24 @@ def build_web_app(data: dict) -> str:
         <p id="updatedMeta"></p>
       </div>
       <div class="header-actions">
+        <button class="btn btn-refresh" id="refreshBtn" onclick="openUpdateSheet()">🔄 Cập nhật</button>
         <a class="btn btn-primary" id="headerApprovalBtn" href="https://alliancevn.company/Account/PendingApprovals" target="_blank">ERP Duyệt</a>
         <button class="btn" onclick="document.body.classList.toggle('dark')" title="Đổi giao diện Sáng/Tối">🌓</button>
       </div>
     </div>
   </header>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="updateModal" onclick="if(event.target===this) closeUpdateSheet()">
+    <div class="modal-sheet">
+      <div class="modal-title">🔄 Cập nhật dữ liệu Dashboard</div>
+      <div class="modal-sub" id="modalUpdatedInfo">Chọn tải dữ liệu mới nhất hoặc chạy đồng bộ ERP từ xa trên đám mây (không cần mở máy tính).</div>
+      <button class="btn btn-primary sheet-btn" onclick="refreshDataNow()">⚡ Tải dữ liệu mới nhất ngay</button>
+      <a class="btn btn-refresh sheet-btn" href="https://github.com/Andrew3111987/pd-dashboard/actions/workflows/daily-update.yml" target="_blank" onclick="closeUpdateSheet()">☁️ Chạy đồng bộ ERP từ xa (GitHub Actions)</a>
+      <button class="btn sheet-btn" onclick="closeUpdateSheet()">Đóng</button>
+    </div>
+  </div>
 
   <div class="container">
     <div class="kpi-grid" id="kpiStrip"></div>
@@ -357,47 +395,131 @@ def build_web_app(data: dict) -> str:
   </nav>
 
   <script>
-    const DATA = {data_json};
-
-    document.getElementById("updatedMeta").textContent =
-      `${{DATA.meta.director}} · Cập nhật: ${{DATA.meta.updated_at}}`;
-
-    const k = DATA.kpi_summary;
-    document.getElementById("headerApprovalBtn").textContent = `ERP Duyệt (${{k.pending_approvals_count}})`;
-    document.getElementById("tabApprovalBtn").textContent = `✅ Chờ Duyệt (${{k.pending_approvals_count}})`;
-    const kpis = [
-      {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", cls: "c-primary" }},
-      {{ label: "SLTH T12 (đến 20/12)", val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, cls: "c-red" }},
-      {{ label: "SLNT T12 (đến 20/12)", val: k.slnt_pct + "%", sub: `${{k.slnt_actual_b}} / ${{k.slnt_plan_b}} tỷ`, cls: "c-amber" }},
-      {{ label: "Lương CN (chuẩn ≤12%)", val: k.labor_cost_pct + "%", sub: "Kỳ 11/11–10/12", cls: k.labor_cost_pct > 12 ? "c-red" : "c-green" }},
-      {{ label: "ERP Chờ Duyệt", val: k.pending_approvals_count + " mục", sub: "1 ĐHNM + 13 OT", cls: "c-amber" }}
-    ];
-    document.getElementById("kpiStrip").innerHTML = kpis.map(x => `
-      <div class="kpi-card">
-        <div class="kpi-label">${{x.label}}</div>
-        <div class="kpi-val ${{x.cls}}">${{x.val}}</div>
-        <div class="kpi-sub">${{x.sub}}</div>
-      </div>
-    `).join("");
-
-    const alerts = DATA.alerts || [];
-    const cntSchedule = alerts.filter(a => a.category === "schedule").length;
-    const cntCost = alerts.filter(a => a.category === "cost").length;
-    const cntQuality = alerts.filter(a => a.category === "quality").length;
-    document.getElementById("alertSummaryBar").innerHTML = `
-      <div class="alert-stat schedule" onclick="jumpAlert('schedule')">
-        <div><div class="as-title">⏱️ TIẾN ĐỘ</div><div class="as-num c-red">${{cntSchedule}}</div></div>
-      </div>
-      <div class="alert-stat cost" onclick="jumpAlert('cost')">
-        <div><div class="as-title">💰 CHI PHÍ</div><div class="as-num c-amber">${{cntCost}}</div></div>
-      </div>
-      <div class="alert-stat quality" onclick="jumpAlert('quality')">
-        <div><div class="as-title">🛡️ CHẤT LƯỢNG</div><div class="as-num" style="color:var(--purple)">${{cntQuality}}</div></div>
-      </div>
-    `;
-
+    let DATA = {data_json};
     let currentAlertCat = "all";
+    let currentRisk = "all";
+
+    function showToast(msg) {{
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {{ el.style.display = "none"; }}, 3200);
+    }}
+    function openUpdateSheet() {{
+      document.getElementById("modalUpdatedInfo").textContent =
+        `Bản hiện tại cập nhật lúc: ${{DATA.meta.updated_at}}. Chọn tải lại ngay hoặc chạy đồng bộ ERP từ xa trên đám mây.`;
+      document.getElementById("updateModal").classList.add("open");
+    }}
+    function closeUpdateSheet() {{
+      document.getElementById("updateModal").classList.remove("open");
+    }}
+    async function refreshDataNow() {{
+      closeUpdateSheet();
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+      btn.textContent = "⏳ Đang tải...";
+      try {{
+        const res = await fetch(`./data/dashboard-data.json?t=${{Date.now()}}`, {{ cache: "no-store" }});
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        DATA = await res.json();
+        renderAll();
+        showToast("✅ Đã cập nhật dữ liệu: " + DATA.meta.updated_at);
+      }} catch (err) {{
+        showToast("⚠️ Không tải được bản mới — đang dùng dữ liệu sẵn có.");
+      }} finally {{
+        btn.classList.remove("spinning");
+        btn.textContent = "🔄 Cập nhật";
+      }}
+    }}
+
+    function renderAll() {{
+      document.getElementById("updatedMeta").textContent =
+        `${{DATA.meta.director}} · Cập nhật: ${{DATA.meta.updated_at}}`;
+
+      const k = DATA.kpi_summary;
+      document.getElementById("headerApprovalBtn").textContent = `ERP Duyệt (${{k.pending_approvals_count}})`;
+      document.getElementById("tabApprovalBtn").textContent = `✅ Chờ Duyệt (${{k.pending_approvals_count}})`;
+      const kpis = [
+        {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", cls: "c-primary" }},
+        {{ label: "SLTH T12 (đến 20/12)", val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, cls: "c-red" }},
+        {{ label: "SLNT T12 (đến 20/12)", val: k.slnt_pct + "%", sub: `${{k.slnt_actual_b}} / ${{k.slnt_plan_b}} tỷ`, cls: "c-amber" }},
+        {{ label: "Lương CN (chuẩn ≤12%)", val: k.labor_cost_pct + "%", sub: "Kỳ 11/11–10/12", cls: k.labor_cost_pct > 12 ? "c-red" : "c-green" }},
+        {{ label: "ERP Chờ Duyệt", val: k.pending_approvals_count + " mục", sub: "1 ĐHNM + " + Math.max(0, k.pending_approvals_count - 1) + " OT", cls: "c-amber" }}
+      ];
+      document.getElementById("kpiStrip").innerHTML = kpis.map(x => `
+        <div class="kpi-card">
+          <div class="kpi-label">${{x.label}}</div>
+          <div class="kpi-val ${{x.cls}}">${{x.val}}</div>
+          <div class="kpi-sub">${{x.sub}}</div>
+        </div>
+      `).join("");
+
+      const alerts = DATA.alerts || [];
+      const cntSchedule = alerts.filter(a => a.category === "schedule").length;
+      const cntCost = alerts.filter(a => a.category === "cost").length;
+      const cntQuality = alerts.filter(a => a.category === "quality").length;
+      document.getElementById("alertSummaryBar").innerHTML = `
+        <div class="alert-stat schedule" onclick="jumpAlert('schedule')">
+          <div><div class="as-title">⏱️ TIẾN ĐỘ</div><div class="as-num c-red">${{cntSchedule}}</div></div>
+        </div>
+        <div class="alert-stat cost" onclick="jumpAlert('cost')">
+          <div><div class="as-title">💰 CHI PHÍ</div><div class="as-num c-amber">${{cntCost}}</div></div>
+        </div>
+        <div class="alert-stat quality" onclick="jumpAlert('quality')">
+          <div><div class="as-title">🛡️ CHẤT LƯỢNG</div><div class="as-num" style="color:var(--purple)">${{cntQuality}}</div></div>
+        </div>
+      `;
+
+      renderAlerts();
+      renderProjects();
+
+      document.getElementById("ordersBody").innerHTML = DATA.recent_orders.map(o => `
+        <tr>
+          <td>${{o.kind}}</td>
+          <td><span class="tag ${{o.status === 'Pending' ? 'tag-pending' : 'tag-released'}}">${{o.status}}</span></td>
+          <td><b>${{o.project_short}}</b><br><span style="color:var(--muted);font-size:11px">${{o.project}}</span></td>
+          <td>${{o.order_no}}</td>
+          <td>${{o.desc}}</td>
+          <td style="font-weight:700;white-space:nowrap">${{o.amount_m.toLocaleString('vi-VN')}} tr</td>
+          <td style="white-space:nowrap">${{o.date}}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("approvalsBody").innerHTML = DATA.pending_approvals.map(a => `
+        <tr>
+          <td><b>${{a.doc_no}}</b></td>
+          <td><span class="tag ${{a.priority === 'urgent' ? 'tag-urgent' : 'tag-pending'}}">${{a.type}}</span></td>
+          <td>${{a.title}}</td>
+          <td>${{a.sender}}</td>
+          <td style="white-space:nowrap">${{a.created}}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("reportContainer").innerHTML = DATA.projects.map((p, idx) => `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">${{idx+1}}. ${{p.name}} (${{p.codes.join(", ")}})</div>
+            <span class="badge ${{p.risk}}">${{p.risk_label}}</span>
+          </div>
+          <div class="six-grid">
+            <div class="six-item"><b>1/ Tiến độ</b>${{p.six_points.progress}} (Hạn: ${{p.handover_deadline}})</div>
+            <div class="six-item"><b>2/ SLTH / SLNT</b>${{p.six_points.output}}</div>
+            <div class="six-item"><b>3/ Shop & Mẫu</b>${{p.six_points.shop_sample}}</div>
+            <div class="six-item"><b>4/ Site & Factory Order</b>${{p.six_points.orders}}</div>
+            <div class="six-item"><b>5/ Thu tiền / Phát sinh</b>${{p.six_points.payment_vo}}</div>
+            <div class="six-item"><b>6/ Khó khăn vướng mắc</b>${{p.six_points.issues}}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("notesBox").innerHTML =
+        `<strong>Ghi chú nguồn dữ liệu (${{DATA.meta.sources.join(" · ")}}):</strong><ul>` +
+        DATA.meta.notes.map(n => `<li>${{n}}</li>`).join("") + `</ul>`;
+    }}
+
     function renderAlerts() {{
+      const alerts = DATA.alerts || [];
       const list = alerts.filter(a => currentAlertCat === "all" || a.category === currentAlertCat);
       document.getElementById("alertsGrid").innerHTML = list.map(a => `
         <div class="alert-card ${{a.severity}}">
@@ -411,7 +533,6 @@ def build_web_app(data: dict) -> str:
         </div>
       `).join("");
     }}
-    renderAlerts();
 
     function jumpAlert(cat) {{
       switchTab("alerts");
@@ -422,7 +543,6 @@ def build_web_app(data: dict) -> str:
       renderAlerts();
     }}
 
-    let currentRisk = "all";
     function renderProjects() {{
       const list = DATA.projects.filter(p => currentRisk === "all" || p.risk === currentRisk);
       document.getElementById("projectsGrid").innerHTML = list.map(p => {{
@@ -445,7 +565,7 @@ def build_web_app(data: dict) -> str:
           <div class="metrics-row">
             <div class="m-item"><span>Giá trị HĐ / ERP</span><strong>${{tender}}</strong></div>
             <div class="m-item"><span>Hoàn thành ERP</span><strong>${{pct}}</strong></div>
-            <div class="m-item"><span>Quân số 28/12</span><strong>${{mp}}</strong></div>
+            <div class="m-item"><span>Quân số mới nhất</span><strong>${{mp}}</strong></div>
           </div>
 
           ${{p.erp.completion_pct != null ? `
@@ -477,50 +597,8 @@ def build_web_app(data: dict) -> str:
         </div>`;
       }}).join("");
     }}
-    renderProjects();
 
-    document.getElementById("ordersBody").innerHTML = DATA.recent_orders.map(o => `
-      <tr>
-        <td>${{o.kind}}</td>
-        <td><span class="tag ${{o.status === 'Pending' ? 'tag-pending' : 'tag-released'}}">${{o.status}}</span></td>
-        <td><b>${{o.project_short}}</b><br><span style="color:var(--muted);font-size:11px">${{o.project}}</span></td>
-        <td>${{o.order_no}}</td>
-        <td>${{o.desc}}</td>
-        <td style="font-weight:700;white-space:nowrap">${{o.amount_m.toLocaleString('vi-VN')}} tr</td>
-        <td style="white-space:nowrap">${{o.date}}</td>
-      </tr>
-    `).join("");
-
-    document.getElementById("approvalsBody").innerHTML = DATA.pending_approvals.map(a => `
-      <tr>
-        <td><b>${{a.doc_no}}</b></td>
-        <td><span class="tag ${{a.priority === 'urgent' ? 'tag-urgent' : 'tag-pending'}}">${{a.type}}</span></td>
-        <td>${{a.title}}</td>
-        <td>${{a.sender}}</td>
-        <td style="white-space:nowrap">${{a.created}}</td>
-      </tr>
-    `).join("");
-
-    document.getElementById("reportContainer").innerHTML = DATA.projects.map((p, idx) => `
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">${{idx+1}}. ${{p.name}} (${{p.codes.join(", ")}})</div>
-          <span class="badge ${{p.risk}}">${{p.risk_label}}</span>
-        </div>
-        <div class="six-grid">
-          <div class="six-item"><b>1/ Tiến độ</b>${{p.six_points.progress}} (Hạn: ${{p.handover_deadline}})</div>
-          <div class="six-item"><b>2/ SLTH / SLNT</b>${{p.six_points.output}}</div>
-          <div class="six-item"><b>3/ Shop & Mẫu</b>${{p.six_points.shop_sample}}</div>
-          <div class="six-item"><b>4/ Site & Factory Order</b>${{p.six_points.orders}}</div>
-          <div class="six-item"><b>5/ Thu tiền / Phát sinh</b>${{p.six_points.payment_vo}}</div>
-          <div class="six-item"><b>6/ Khó khăn vướng mắc</b>${{p.six_points.issues}}</div>
-        </div>
-      </div>
-    `).join("");
-
-    document.getElementById("notesBox").innerHTML =
-      `<strong>Ghi chú nguồn dữ liệu (${{DATA.meta.sources.join(" · ")}}):</strong><ul>` +
-      DATA.meta.notes.map(n => `<li>${{n}}</li>`).join("") + `</ul>`;
+    renderAll();
 
     function switchTab(tab) {{
       document.querySelectorAll(".panel").forEach(el => el.classList.remove("active"));
