@@ -6,7 +6,7 @@
     "report_date": "2026-12-28",
     "sources": [
       "Alliance ERP (alliancevn.company)",
-      "Gmail (andrew3111987@gmail.com)",
+      "Gmail + File đính kèm Excel/PDF (andrew3111987@gmail.com)",
       "KPI T12.2026 (tạm tính đến 27/12/2026)"
     ],
     "notes": [
@@ -106,6 +106,15 @@
       "category": "quality",
       "category_label": "Chất lượng & ATLĐ",
       "severity": "critical",
+      "project": "Sonasea Public (DA26041)",
+      "title": "Thảm sàn chưa đạt chỉ tiêu PCCC QCVN 06:2022 (CV2)",
+      "detail": "BCT QA/QC tuần 4 (21–27/12): Thảm sàn BA-CP-01, MT-CP-01, VL-CP-01 chưa rõ bên chịu chi phí thí nghiệm/giấy tờ QCVN 06:2022 đạt CV2 (NCC, Alliance hay CĐT).",
+      "action": "Đốc thúc Phòng Hợp đồng chốt gấp với NCC trước 02/01/2027 để không tắc nghiệm thu Claim 2."
+    },
+    {
+      "category": "quality",
+      "category_label": "Chất lượng & ATLĐ",
+      "severity": "critical",
       "project": "Sonasea Nha Trang",
       "title": "Tái diễn lỗi ATLĐ & VSLĐ trên công trường",
       "detail": "T12 ghi nhận BB rượu bia, hút thuốc, không dọn vệ sinh tầng 5–7 & Bungalow, cắt tường tầng 7 không che chắn.",
@@ -182,9 +191,9 @@
       "six_points": {
         "progress": "Chậm các khu Prefunction, BGL10–16, Bungalow dãy 4, Yoga/Gym, sơn trần T4.",
         "output": "Hotel: SLTH 5,70/42,93 tỷ (13,3%), SLNT 13,5/25 tỷ (54%). Public: SLTH 6,09/65,53 tỷ (9,3%), SLNT 14,5/39 tỷ (37,2%).",
-        "shop_sample": "Cần bám sát vật tư hoàn thiện đá quầy ADD và các mục phát sinh còn vướng.",
-        "orders": "Đang có 01 ĐH Nhà máy chờ GĐDA duyệt trên ERP: DA26041.001.N-DH79 (Nguyễn Đức Đạt gửi 25/12).",
-        "payment_vo": "Tập trung đẩy hồ sơ nghiệm thu Public & Hotel; 16 BB xử phạt (860,5tr) tạm ghi nhận tính sau.",
+        "shop_sample": "QA/QC Public tuần 4: đang trình duyệt MAT Inox 304 (VL-025/031), phụ kiện Pub, đá nung kết, giấy dán tường, kính ADD; vướng chỉ tiêu PCCC QCVN 06:2022 cho thảm sàn BA/MT/VL-CP-01.",
+        "orders": "Báo cáo ĐHNM 24/12: Public đã đặt 17,15/20,30 tỷ (84,5%, còn 3,14 tỷ); Hotel đang theo dõi NMGH. Đang có 01 ĐHNM chờ GĐDA duyệt trên ERP: DA26041.001.N-DH79.",
+        "payment_vo": "Báo cáo P.QS 22/12: Claim đã duyệt 0 đ; đang giải trình 22,53 tỷ (TUSL Claim 7 LĐ Hotel — lưu ý đã XHĐ trước nhưng chưa đủ HSNT). QA/QC Public dự kiến xong hồ sơ Claim 2 ngày 02/01/2027. 16 BB phạt (860,5tr) tạm tính sau.",
         "issues": "Thiếu nhân lực so với cam kết CĐT; lỗi ATLĐ/VSLĐ (vệ sinh, che chắn, rượu bia/hút thuốc); cần duyệt gấp DH79."
       },
       "actions": [
@@ -235,8 +244,8 @@
         "progress": "Hạn bàn giao mục tiêu giữa T3/2027; trong T12 đã nhận 2 TB nhắc tiến độ tuần của BIM (16/12 & 21/12).",
         "output": "Lũy kế ERP 147,45/336 tỷ (43,88%). Riêng T12 (đến 20/12): SLTH 22,6%, SLNT 17,9% — cần đẩy mạnh nghiệm thu cuốn chiếu.",
         "shop_sample": "Tiếp tục xử lý RFA-SD BIM và các điều chỉnh trần/tường/sàn (PMI.16).",
-        "orders": "ERP vừa Release 2 Site Order thầu phụ PMI.16 (Tổ đội Chiến 172,2tr; Hải Khánh 356,7tr). Đang có 11 phiếu OT chờ GĐDA duyệt.",
-        "payment_vo": "2 TB phạt tuần BIM Group tạm ghi nhận tính sau; cần đẩy nghiệm thu để tăng dòng tiền.",
+        "orders": "Báo cáo ĐHNM 24/12: đã đặt 106,72/110,49 tỷ (96,6%, chỉ còn 3,76 tỷ). ERP vừa Release 2 Site Order thầu phụ PMI.16 (Tổ đội Chiến 172,2tr; Hải Khánh 356,7tr). Đang có 11 phiếu OT chờ GĐDA duyệt.",
+        "payment_vo": "Báo cáo P.QS 22/12: Claim đã duyệt chờ thu 20,98 tỷ + đang giải trình 18,65 tỷ = 39,62 tỷ chưa thu từ BIM. 2 TB phạt tuần BIM Group tạm ghi nhận tính sau.",
         "issues": "Tỷ lệ công nhật cao (151 người) đẩy lương CN lên 18,8%; tồn đọng 11 phiếu OT chưa duyệt trên ERP; nhập thiếu số NTP trên form ERP."
       },
       "actions": [
@@ -287,8 +296,8 @@
         "progress": "Đã hoàn thành 19,94% trên ERP (40,36/202,34 tỷ); đang đẩy mạnh đặt hàng đại trà T5, T6.",
         "output": "Sản lượng lũy kế ERP đạt 40,36 tỷ (764 Parent Lines).",
         "shop_sample": "Cần khóa dứt điểm chi tiết Mock-up với Turner trước khi bung sản xuất toàn bộ các tầng trên.",
-        "orders": "Hôm nay 28/12 ERP vừa Release 4 Factory Order lớn cho T5,6: 164 tủ đầu giường (1,45 tỷ), 46 tủ máy giặt (854tr), 30 tủ giày (483tr), 17 tủ kho (172tr) — tổng 2,96 tỷ.",
-        "payment_vo": "Theo dõi chặt PL HĐ 02 (EX24136) và tiến độ thanh toán theo mốc Turner.",
+        "orders": "Báo cáo ĐHNM 24/12: đã đặt 40,44/52,31 tỷ (77,3%, còn 11,88 tỷ). Riêng 28/12 ERP vừa Release thêm 4 Factory Order T5,6 tổng 2,96 tỷ (164 tủ đầu giường, 46 tủ máy giặt, 30 tủ giày, 17 tủ kho).",
+        "payment_vo": "Báo cáo P.QS 22/12: Claim đã duyệt 2,77 tỷ + đang giải trình 1,23 tỷ = 4,00 tỷ chưa thu.",
         "issues": "NS nhân công ERP đã là 13,9% (>12%); BCH hiện ghi nhận trên ERP chỉ 1 người so với 102 công nhân/NTP — cần kiểm tra định biên giám sát."
       },
       "actions": [
@@ -342,8 +351,8 @@
         "progress": "26 Suites đạt 38,03% trên ERP; Facility mới khởi động đạt 1,66%.",
         "output": "Lũy kế ERP 2 gói có Tender Value đạt 13,41/68,25 tỷ.",
         "shop_sample": "Đẩy nhanh duyệt vật tư & shop cho gói Facility (DA26059) để kịp tiến độ đặt hàng.",
-        "orders": "ERP vừa Release 2 Site Order cho Facility: Vinyl Camp Hyatt (124,1tr) và Vẽ tranh cá Beach Restaurant (25,9tr).",
-        "payment_vo": "Cần rà soát chốt quyết toán và tách phát sinh nhân công ở 2 gói Public & BOH.",
+        "orders": "Báo cáo ĐHNM 24/12 (outsource phần còn lại): Public 8,86/9,40 tỷ; BOH 0,81/0,94 tỷ; 26 Suites 4,59/8,94 tỷ (còn 4,35 tỷ); Facility mới đặt 0,08/10,20 tỷ (còn 10,12 tỷ). ERP vừa Release 2 Site Order Facility (150tr).",
+        "payment_vo": "Báo cáo P.QS 22/12 (CĐT IFF): Claim đã duyệt chờ thu 10,43 tỷ + đang giải trình 0,98 tỷ = 11,41 tỷ chưa thu.",
         "issues": "Tỷ lệ NS nhân công ở Public (23,8%) và BOH (30,4%) vượt ngưỡng nghiêm trọng — cần khóa chặt trước khi lan sang gói Facility."
       },
       "actions": [
@@ -394,8 +403,8 @@
         "progress": "Vượt kế hoạch tháng 12, được đại diện BRG khen đẹp ngày 22/12.",
         "output": "T12 đạt 234,5% SLTH (4,83 tỷ) và 182,5% SLNT (6,23 tỷ). Lưu ý: sản lượng trên ERP Tender Dashboard chưa cập nhật (đang hiện 0).",
         "shop_sample": "Chỉ còn các hạng mục phát sinh VO09, VO14 (thay đổi thiết kế tầng 1).",
-        "orders": "ERP có 1 Site Order đang Pending (QS25447.004.C-DH08: gạch nâu VO09 – 4,14tr) và 2 Site Order đá vừa Release (48,5tr).",
-        "payment_vo": "Tập trung hồ sơ phát sinh VO09/VO14 và chốt quyết toán thu tiền.",
+        "orders": "Báo cáo ĐHNM 24/12: đã đặt 7,60/8,97 tỷ (84,8%, còn 1,37 tỷ outsource). ERP có 1 Site Order Pending (gạch nâu VO09 – 4,14tr) và 2 Site Order đá vừa Release (48,5tr).",
+        "payment_vo": "Báo cáo P.QS 22/12 (CĐT BRG): tổng BRG đã duyệt 8,43 tỷ; riêng Q1/ODC đang giải trình 1,77 tỷ. Tập trung đóng VO09/VO14 để chốt quyết toán.",
         "issues": "Xử lý dứt điểm defect Inox để không kéo dài chi phí nhân công; cập nhật sản lượng lên ERP."
       },
       "actions": [
@@ -445,7 +454,7 @@
         "output": "Chưa ghi nhận sản lượng đại trà trên ERP.",
         "shop_sample": "GẤP: Khối QHTK1 BRG đã duyệt VLHT phòng mẫu 24/12, yêu cầu điều chỉnh và nộp lại vật liệu chưa đạt trước thứ Ba 29/12/2026.",
         "orders": "Chưa mở mã đặt hàng đại trà trên ERP.",
-        "payment_vo": "Đang làm việc với QS BRG về HĐ thi công hoàn thiện & CV số 42.",
+        "payment_vo": "Báo cáo P.QS 22/12: Westin đang giải trình 5,78 tỷ với CĐT BRG (trong tổng cụm BRG đã duyệt 8,43 tỷ). Đang làm việc với QS BRG về HĐ thi công hoàn thiện & CV số 42.",
         "issues": "Cần chốt sớm kết quả phỏng vấn QSL/QAQC để tránh hụt nhân sự khi bước vào thi công sau Tết AL."
       },
       "actions": [
