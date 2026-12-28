@@ -6,7 +6,7 @@ and the phone-optimized Gmail HTML Digest (email_digest.html) from dashboard-dat
 import json
 from pathlib import Path
 
-BASE_DIR = Path("/Users/maithao/pd-dashboard")
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = BASE_DIR / "data" / "dashboard-data.json"
 APP_OUT = BASE_DIR / "index.html"
 EMAIL_OUT = BASE_DIR / "email_digest.html"
@@ -260,7 +260,7 @@ def build_web_app(data: dict) -> str:
         <p id="updatedMeta"></p>
       </div>
       <div class="header-actions">
-        <a class="btn btn-primary" href="https://alliancevn.company/Account/PendingApprovals" target="_blank">ERP Duyệt (14)</a>
+        <a class="btn btn-primary" id="headerApprovalBtn" href="https://alliancevn.company/Account/PendingApprovals" target="_blank">ERP Duyệt</a>
         <button class="btn" onclick="document.body.classList.toggle('dark')" title="Đổi giao diện Sáng/Tối">🌓</button>
       </div>
     </div>
@@ -275,7 +275,7 @@ def build_web_app(data: dict) -> str:
       <button class="tab-btn active" data-tab="alerts">🚨 Cảnh Báo (12)</button>
       <button class="tab-btn" data-tab="projects">🏗️ 7 Dự Án</button>
       <button class="tab-btn" data-tab="orders">📦 Đặt Hàng ERP</button>
-      <button class="tab-btn" data-tab="approvals">✅ Chờ Duyệt (14)</button>
+      <button class="tab-btn" data-tab="approvals" id="tabApprovalBtn">✅ Chờ Duyệt</button>
       <button class="tab-btn" data-tab="report">📝 Báo Cáo 6 Mục</button>
     </div>
 
@@ -363,6 +363,8 @@ def build_web_app(data: dict) -> str:
       `${{DATA.meta.director}} · Cập nhật: ${{DATA.meta.updated_at}}`;
 
     const k = DATA.kpi_summary;
+    document.getElementById("headerApprovalBtn").textContent = `ERP Duyệt (${{k.pending_approvals_count}})`;
+    document.getElementById("tabApprovalBtn").textContent = `✅ Chờ Duyệt (${{k.pending_approvals_count}})`;
     const kpis = [
       {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", cls: "c-primary" }},
       {{ label: "SLTH T12 (đến 20/12)", val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, cls: "c-red" }},
