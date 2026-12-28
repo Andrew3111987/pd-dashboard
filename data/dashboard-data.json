@@ -173,6 +173,12 @@
         "sub": null,
         "note": "Chưa hiện ở trang 1 ERP 28/12; theo BB 24/12: 165/260 người (thiếu 95 người)"
       },
+      "construction_status": {
+        "status_badge": "Chậm tiến độ · Thi công nước rút",
+        "status_level": "red",
+        "active_zones": "Hotel (60,97%): hoàn thiện tầng 5–7, sơn trần T4, Bungalow dãy 4 & BGL10–16, lắp vanity. Public (36,03%): Prefunction, Yoga, Gym, đá quầy ADD.",
+        "site_blockers": "Thiếu 95 công nhân (165/260), thiếu thợ đá quầy ADD & vật tư; lỗi vệ sinh/che chắn tầng 5–7; chờ duyệt ĐH Nhà máy DA26041.001.N-DH79."
+      },
       "six_points": {
         "progress": "Chậm các khu Prefunction, BGL10–16, Bungalow dãy 4, Yoga/Gym, sơn trần T4.",
         "output": "Hotel: SLTH 5,70/42,93 tỷ (13,3%), SLNT 13,5/25 tỷ (54%). Public: SLTH 6,09/65,53 tỷ (9,3%), SLNT 14,5/39 tỷ (37,2%).",
@@ -219,6 +225,12 @@
         "sub": 84,
         "note": "ERP 28/12: 16 BCH + 151 công nhật (149 ALC) + 84 NTP = 235 người (lưu ý ô NTP trên ERP đang nhập 0, chỉ ghi ở ghi chú)"
       },
+      "construction_status": {
+        "status_badge": "Đang thi công đại trà · Bám mốc giữa T3/2027",
+        "status_level": "amber",
+        "active_zones": "Hoàn thiện nội thất 104 Villas (ERP 43,88%); thi công điều chỉnh trần, tường, sàn (PMI.16 — Tổ đội Chiến, Hải Khánh) với 235 người trên công trường.",
+        "site_blockers": "SLNT T12 mới 17,9%; đã nhận 2 TB nhắc tiến độ tuần BIM Group (16/12 & 21/12); tỷ lệ công nhật cao (151 người) & 11 phiếu OT chờ duyệt."
+      },
       "six_points": {
         "progress": "Hạn bàn giao mục tiêu giữa T3/2027; trong T12 đã nhận 2 TB nhắc tiến độ tuần của BIM (16/12 & 21/12).",
         "output": "Lũy kế ERP 147,45/336 tỷ (43,88%). Riêng T12 (đến 20/12): SLTH 22,6%, SLNT 17,9% — cần đẩy mạnh nghiệm thu cuốn chiếu.",
@@ -264,6 +276,12 @@
         "workers": 49,
         "sub": 53,
         "note": "ERP 28/12: 1 BCH + 1 EHS + 49 CN Alliance + 53 NTP = 104 người"
+      },
+      "construction_status": {
+        "status_badge": "Chuyển từ Mock-up sang đại trà",
+        "status_level": "amber",
+        "active_zones": "Đạt 19,94% ERP (40,36/202,34 tỷ) với 104 người tại công trường; vừa Release 4 đơn hàng sản xuất đồ gỗ tầng 5–6 (2,96 tỷ) ngày 28/12.",
+        "site_blockers": "Tỷ lệ BCH giám sát trên ERP rất mỏng (1 BCH / 102 CN+NTP); NS nhân công ERP 13,9% đã vượt ngưỡng KPI 12%."
       },
       "six_points": {
         "progress": "Đã hoàn thành 19,94% trên ERP (40,36/202,34 tỷ); đang đẩy mạnh đặt hàng đại trà T5, T6.",
@@ -314,6 +332,12 @@
         "sub": 8,
         "note": "ERP 28/12 tổng 4 gói: Public (5 BCH, 21 CN, 2 NTP), BOH (6 BCH, 24 CN, 4 NTP), 26 Suites (6 BCH, 16 CN, 2 NTP), Facility (6 CN)"
       },
+      "construction_status": {
+        "status_badge": "Hoàn thiện gói cũ · Khởi động Facility",
+        "status_level": "amber",
+        "active_zones": "26 Suites đạt 38,03% ERP (24 người); Public & BOH đang hoàn thiện (62 người); Facility mới khởi động đạt 1,66% (Camp Hyatt Vinyl & Beach Restaurant, 6 CN).",
+        "site_blockers": "Chi phí nhân công gói BOH (30,4%) & Public (23,8%) vượt ngân sách nghiêm trọng — cần khóa chặt định mức cho gói mới Facility."
+      },
       "six_points": {
         "progress": "26 Suites đạt 38,03% trên ERP; Facility mới khởi động đạt 1,66%.",
         "output": "Lũy kế ERP 2 gói có Tender Value đạt 13,41/68,25 tỷ.",
@@ -360,6 +384,12 @@
         "sub": 4,
         "note": "ERP 28/12: 7 BCH + 22 CN Alliance + 4 NTP = 33 người"
       },
+      "construction_status": {
+        "status_badge": "Hoàn thiện bàn giao · Đóng Defect",
+        "status_level": "green",
+        "active_zones": "Hoàn thiện nội thất đại trà T2–T7 (vượt KH T12: SLTH 234,5%, SLNT 182,5%, BRG khen đẹp 22/12); triển khai phát sinh VO09/VO14 & đá bàn nước với 33 người.",
+        "site_blockers": "Còn tồn đọng Defect Inox cần đóng dứt điểm; sản lượng hoàn thành chưa được cập nhật lên ERP Tender Dashboard (đang hiện 0%)."
+      },
       "six_points": {
         "progress": "Vượt kế hoạch tháng 12, được đại diện BRG khen đẹp ngày 22/12.",
         "output": "T12 đạt 234,5% SLTH (4,83 tỷ) và 182,5% SLNT (6,23 tỷ). Lưu ý: sản lượng trên ERP Tender Dashboard chưa cập nhật (đang hiện 0).",
@@ -403,6 +433,12 @@
         "workers": null,
         "sub": null,
         "note": "Đang tuyển/điều phối QSL (Trần Ngọc Khanh), QAQC (Trần Đức Long) sau Tết AL; QS Nguyễn Tiến Cương rút về T3/2027"
+      },
+      "construction_status": {
+        "status_badge": "Chuẩn bị · Triển khai phòng mẫu (MUR)",
+        "status_level": "blue",
+        "active_zones": "Chưa thi công đại trà. Đang hoàn thiện duyệt VLHT & Shop Drawing phòng mẫu (MUR) với Khối QHTK1 BRG và thương thảo HĐ thi công hoàn thiện.",
+        "site_blockers": "Hạn nộp lại VLHT phòng mẫu chưa đạt trước thứ Ba 29/12/2026; cần chốt sớm định biên QSL/QAQC cho giai đoạn sau Tết AL."
       },
       "six_points": {
         "progress": "Đang triển khai MUR (phòng mẫu) và hoàn thiện hồ sơ HĐ thi công hoàn thiện.",
@@ -449,6 +485,12 @@
         "workers": null,
         "sub": null,
         "note": "Cần nộp sơ đồ tổ chức, hồ sơ nhân sự chủ chốt & bố trí đại diện công trường trong tuần tới"
+      },
+      "construction_status": {
+        "status_badge": "Khởi động (Kick-off 25/12) · Chuẩn bị MB",
+        "status_level": "blue",
+        "active_zones": "Chưa thi công hiện trường (283,88 tỷ, 210 ngày). Đang ký HĐ, lập Procore, Tiến độ tổng thể, Combined Drawing & kế hoạch Lift Lobby B1–B3 phối hợp GEE (BP22).",
+        "site_blockers": "Hạn nộp bộ hồ sơ đầu kỳ Turner (01/01/2027); cần bố trí đại diện công trường & văn phòng tạm ngay trong tuần tới."
       },
       "six_points": {
         "progress": "Vừa Kick-off ngày 25/12/2026; phải nộp Tiến độ tổng thể trong 07 ngày (hạn 01/01/2027) và kế hoạch Lift Lobby B1–B3.",

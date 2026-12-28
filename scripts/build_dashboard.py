@@ -246,6 +246,31 @@ def build_web_app(data: dict) -> str:
 
     .info-line {{ font-size: 12.5px; color: var(--text); }}
     .info-line strong {{ color: var(--muted); font-weight: 700; }}
+    .const-box {{
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px;
+    }}
+    .const-head {{ display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }}
+    .const-label {{ font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }}
+    .st-pill {{ font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }}
+    .st-red {{ background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }}
+    .st-amber {{ background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }}
+    .st-green {{ background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }}
+    .st-blue {{ background: var(--primary-bg); color: var(--primary); }}
+    .const-blocker {{ font-size: 12px; color: var(--red); background: var(--red-bg); padding: 6px 8px; border-radius: 7px; }}
+    .const-overview {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }}
+    .const-overview h2 {{ font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--text); }}
+    .const-mini-grid {{ display: grid; grid-template-columns: 1fr; gap: 6px; }}
+    @media (min-width: 768px) {{ .const-mini-grid {{ grid-template-columns: repeat(2, 1fr); }} }}
+    .const-mini {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; font-size: 12px;
+    }}
+    .const-mini b {{ color: var(--text); }}
+    .const-mini small {{ display: block; color: var(--muted); font-size: 11px; }}
     .actions-box {{
       background: var(--primary-bg); border-left: 3px solid var(--primary);
       padding: 9px 11px; border-radius: 8px; font-size: 12.5px;
@@ -328,6 +353,7 @@ def build_web_app(data: dict) -> str:
     </section>
 
     <section id="tab-projects" class="panel">
+      <div class="const-overview" id="constructionOverview"></div>
       <div class="filters" id="riskFilters">
         <button class="pill active" data-risk="all">Tất cả (7)</button>
         <button class="pill" data-risk="high">🔴 Ưu tiên cao (2)</button>
@@ -544,8 +570,27 @@ def build_web_app(data: dict) -> str:
     }}
 
     function renderProjects() {{
+      document.getElementById("constructionOverview").innerHTML = `
+        <h2>🏗️ Bảng nhanh Tình trạng Thi công 7 Dự án</h2>
+        <div class="const-mini-grid">
+          ${{DATA.projects.map(p => {{
+            const cs = p.construction_status || {{ status_badge: p.stage, status_level: "blue" }};
+            const pct = p.erp.completion_pct != null ? `ERP ${{p.erp.completion_pct}}%` : "Chưa mở mã ERP";
+            return `
+            <div class="const-mini">
+              <div>
+                <b>${{p.name}}</b>
+                <small>${{pct}} · Hạn: ${{p.handover_deadline}}</small>
+              </div>
+              <span class="st-pill st-${{cs.status_level}}">${{cs.status_badge}}</span>
+            </div>`;
+          }}).join("")}}
+        </div>
+      `;
+
       const list = DATA.projects.filter(p => currentRisk === "all" || p.risk === currentRisk);
       document.getElementById("projectsGrid").innerHTML = list.map(p => {{
+        const cs = p.construction_status || {{ status_badge: p.stage, status_level: "blue", active_zones: p.six_points.progress, site_blockers: p.six_points.issues }};
         const tender = p.erp.tender_value_b != null ? `${{p.erp.tender_value_b.toFixed(2)}} tỷ` : "Chưa mở mã";
         const pct = p.erp.completion_pct != null ? `${{p.erp.completion_pct}}%` : "—";
         const mp = p.manpower_today.workers != null
@@ -573,6 +618,15 @@ def build_web_app(data: dict) -> str:
             <div class="bar-label"><span>Tiến độ sản lượng ERP</span><span>${{p.erp.output_value_b.toFixed(2)}} / ${{p.erp.tender_value_b.toFixed(2)}} tỷ (${{pct}})</span></div>
             <div class="bar"><div style="width:${{barPct}}%"></div></div>
           </div>` : ""}}
+
+          <div class="const-box">
+            <div class="const-head">
+              <span class="const-label">🏗️ Tình trạng thi công</span>
+              <span class="st-pill st-${{cs.status_level}}">${{cs.status_badge}}</span>
+            </div>
+            <div><strong>Đang triển khai:</strong> ${{cs.active_zones}}</div>
+            <div class="const-blocker"><strong>⚠️ Điểm nghẽn hiện trường:</strong> ${{cs.site_blockers}}</div>
+          </div>
 
           <div class="info-line"><strong>Hạn bàn giao:</strong> ${{p.handover_deadline}}</div>
           <div class="info-line"><strong>Chi phí CN:</strong> ${{p.t12_metrics.labor_pct_detail}}</div>
