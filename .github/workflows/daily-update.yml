@@ -2,12 +2,16 @@ name: Daily PD Dashboard Remote Update
 
 on:
   schedule:
-    # 00:30 UTC = 07:30 sáng giờ Việt Nam (UTC+7) hằng ngày
-    - cron: "30 0 * * *"
+    # 00:17 UTC = 07:17 sáng giờ Việt Nam (UTC+7) hằng ngày (phút lẻ tránh nghẽn giờ cao điểm GitHub Actions)
+    - cron: "17 0 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: pd-dashboard-sync
+  cancel-in-progress: false
 
 jobs:
   update-dashboard:
@@ -24,7 +28,7 @@ jobs:
       - name: Install Playwright & Chromium
         run: |
           pip install playwright
-          playwright install chromium
+          playwright install --with-deps chromium
 
       - name: Sync live data from Alliance ERP
         env:
@@ -44,5 +48,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Auto update PD Dashboard ($(TZ=Asia/Ho_Chi_Minh date +'%Y-%m-%d %H:%M'))"
+            git pull --rebase origin main
             git push
           fi
