@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-29 10:26 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-29 12:11 +07:00 (Auto Remote)",
     "report_date": "2026-12-29",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -163,8 +163,8 @@
       "handover_deadline": "30/12/2026 (cần chốt văn bản gia hạn với CĐT)",
       "erp": {
         "tender_value_b": 180.32,
-        "output_value_b": 85.58,
-        "completion_pct": 47.46,
+        "output_value_b": 85.67,
+        "completion_pct": 47.51,
         "sub_packages": [
           {
             "code": "DA26036",
@@ -179,8 +179,8 @@
             "code": "DA26041",
             "name": "Khu Public",
             "tender_b": 97.74,
-            "output_b": 35.23,
-            "pct": 36.05,
+            "output_b": 35.32,
+            "pct": 36.13,
             "budget_b": 55.67,
             "factory_budget_b": 16.09
           }
@@ -362,15 +362,15 @@
       "handover_deadline": "Theo từng gói (Public/BOH/26 Suites hoàn thiện; Facility mới)",
       "erp": {
         "tender_value_b": 68.25,
-        "output_value_b": 13.65,
-        "completion_pct": 20.0,
+        "output_value_b": 14.54,
+        "completion_pct": 21.3,
         "sub_packages": [
           {
             "code": "DA26059",
             "name": "Facilities (mới)",
             "tender_b": 34.5,
-            "output_b": 0.82,
-            "pct": 2.37,
+            "output_b": 1.71,
+            "pct": 4.96,
             "budget_b": 25.09,
             "factory_budget_b": 10.2
           },
@@ -413,10 +413,10 @@
         "labor_pct_detail": "Public: 23,8% | BOH phát hành: 30,4% (vượt ERP 17,9%) | 26 Suites: 14,0% | Facility ERP: 10,8%"
       },
       "manpower_today": {
-        "bch": 23,
-        "workers": 64,
-        "sub": 21,
-        "note": "ERP 2026-12-29: 23 BCH + 64 CN Alliance + 21 NTP = 108 người"
+        "bch": 18,
+        "workers": 59,
+        "sub": 18,
+        "note": "ERP 2026-12-29: 18 BCH + 59 CN Alliance + 18 NTP = 95 người"
       },
       "construction_status": {
         "status_badge": "Hoàn thiện gói cũ · Khởi động Facility",
@@ -670,12 +670,22 @@
     },
     {
       "kind": "Factory",
-      "status": "Open",
+      "status": "Pending",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
       "order_no": "DA24136.002.N-DH79",
       "desc": "T8,4: 47 may giat say",
       "amount_m": 1144.99,
+      "date": "Gần đây"
+    },
+    {
+      "kind": "Factory",
+      "status": "Pending",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "EX24136.001.N-DH09",
+      "desc": "T8,4: 168 tu dau giuong",
+      "amount_m": 1105.08,
       "date": "Gần đây"
     },
     {
@@ -717,16 +727,6 @@
       "desc": "Đơn hàng điều chỉnh TCSN nhà thầu Tổ đội Chiến",
       "amount_m": 172.2,
       "date": "Gần đây"
-    },
-    {
-      "kind": "Factory",
-      "status": "Released",
-      "project": "DA24136",
-      "project_short": "Tiến Bộ BP15",
-      "order_no": "DA24136.002.N-DH76",
-      "desc": "T5,6: 17 tu kho",
-      "amount_m": 172.12,
-      "date": "28/12/2026"
     },
     {
       "kind": "Site (Mat)",
