@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-29 12:11 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-29 14:34 +07:00 (Auto Remote)",
     "report_date": "2026-12-29",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -660,43 +660,33 @@
   "recent_orders": [
     {
       "kind": "Factory",
-      "status": "Pending",
+      "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
       "order_no": "DA24136.002.N-DH78",
       "desc": "T7: don hang 50 tu ao",
       "amount_m": 1371.94,
-      "date": "Gần đây"
-    },
-    {
-      "kind": "Factory",
-      "status": "Pending",
-      "project": "DA24136",
-      "project_short": "Tiến Bộ BP15",
-      "order_no": "DA24136.002.N-DH79",
-      "desc": "T8,4: 47 may giat say",
-      "amount_m": 1144.99,
-      "date": "Gần đây"
-    },
-    {
-      "kind": "Factory",
-      "status": "Pending",
-      "project": "DA24136",
-      "project_short": "Tiến Bộ BP15",
-      "order_no": "EX24136.001.N-DH09",
-      "desc": "T8,4: 168 tu dau giuong",
-      "amount_m": 1105.08,
-      "date": "Gần đây"
+      "date": "29/12/2026"
     },
     {
       "kind": "Factory",
       "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
-      "order_no": "DA24136.002.N-DH77",
-      "desc": "T5,6: 46 tủ máy giặt",
-      "amount_m": 853.97,
-      "date": "28/12/2026"
+      "order_no": "DA24136.002.N-DH79",
+      "desc": "T8,4: 47 may giat say",
+      "amount_m": 1144.99,
+      "date": "29/12/2026"
+    },
+    {
+      "kind": "Factory",
+      "status": "Released",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "EX24136.001.N-DH09",
+      "desc": "T8,4: 168 tu dau giuong",
+      "amount_m": 1105.08,
+      "date": "29/12/2026"
     },
     {
       "kind": "Factory",
@@ -719,6 +709,16 @@
       "date": "Gần đây"
     },
     {
+      "kind": "Factory",
+      "status": "Pending",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "EX24136.001.N-DH10",
+      "desc": "DH EX 0027 DH 28 BỘ CỮA TRƯỢT VÀO WC",
+      "amount_m": 283.98,
+      "date": "Gần đây"
+    },
+    {
       "kind": "Site (Sub)",
       "status": "Released",
       "project": "DA25328",
@@ -727,6 +727,16 @@
       "desc": "Đơn hàng điều chỉnh TCSN nhà thầu Tổ đội Chiến",
       "amount_m": 172.2,
       "date": "Gần đây"
+    },
+    {
+      "kind": "Factory",
+      "status": "Released",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "DA24136.002.N-DH80",
+      "desc": "lobby: 14 ban dien thoai",
+      "amount_m": 140.0,
+      "date": "29/12/2026"
     },
     {
       "kind": "Site (Mat)",
@@ -756,16 +766,6 @@
       "order_no": "DA26059.001.C-DH25",
       "desc": "BEACH RESTAURANT - VẼ TRANH CÁ BR-GP01 - ANH SANG",
       "amount_m": 25.89,
-      "date": "Gần đây"
-    },
-    {
-      "kind": "Site (Mat)",
-      "status": "Released",
-      "project": "DA25447",
-      "project_short": "ODC Q1",
-      "order_no": "QS25447.004.C-DH08",
-      "desc": "ĐẶT HÀNG VẬT TƯ GẠCH NÂU 600X1200 mm_PHÁT SINH",
-      "amount_m": 4.14,
       "date": "Gần đây"
     },
     {
