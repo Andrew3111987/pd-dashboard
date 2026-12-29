@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-29 14:34 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-29 15:54 +07:00 (Auto Remote)",
     "report_date": "2026-12-29",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -660,6 +660,16 @@
   "recent_orders": [
     {
       "kind": "Factory",
+      "status": "Pending",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "DA24136.002.N-DH81",
+      "desc": "khung tivi 165 căn",
+      "amount_m": 2062.98,
+      "date": "Gần đây"
+    },
+    {
+      "kind": "Factory",
       "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
@@ -703,9 +713,29 @@
       "status": "Released",
       "project": "DA25328",
       "project_short": "Sailing HL",
+      "order_no": "EX25328.011.C-DH01",
+      "desc": "Đơn hàng ốp đá viền thành hồ bơi",
+      "amount_m": 426.27,
+      "date": "Gần đây"
+    },
+    {
+      "kind": "Site (Sub)",
+      "status": "Released",
+      "project": "DA25328",
+      "project_short": "Sailing HL",
       "order_no": "EX25328.011.C-DH02",
       "desc": "Đơn hàng điều chỉnh TCSN nhà thầu Hải Khánh",
       "amount_m": 356.71,
+      "date": "Gần đây"
+    },
+    {
+      "kind": "Factory",
+      "status": "Pending",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "EX24136.001.N-DH11",
+      "desc": "DH EX 0028 DH SỐ 11 DH CỬA TRƯỢT VÀO WC",
+      "amount_m": 354.98,
       "date": "Gần đây"
     },
     {
