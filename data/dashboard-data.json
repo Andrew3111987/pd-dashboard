@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-29 15:54 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-29 16:10 +07:00 (Auto Remote)",
     "report_date": "2026-12-29",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -163,15 +163,15 @@
       "handover_deadline": "30/12/2026 (cần chốt văn bản gia hạn với CĐT)",
       "erp": {
         "tender_value_b": 180.32,
-        "output_value_b": 85.67,
-        "completion_pct": 47.51,
+        "output_value_b": 85.68,
+        "completion_pct": 47.52,
         "sub_packages": [
           {
             "code": "DA26036",
             "name": "Hotel & Bungalow",
             "tender_b": 82.58,
-            "output_b": 50.35,
-            "pct": 60.97,
+            "output_b": 50.36,
+            "pct": 60.98,
             "budget_b": 64.43,
             "factory_budget_b": 25.72
           },
