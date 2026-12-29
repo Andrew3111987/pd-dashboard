@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-29 10:24 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-29 10:26 +07:00 (Auto Remote)",
     "report_date": "2026-12-29",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -670,6 +670,16 @@
     },
     {
       "kind": "Factory",
+      "status": "Open",
+      "project": "DA24136",
+      "project_short": "Tiến Bộ BP15",
+      "order_no": "DA24136.002.N-DH79",
+      "desc": "T8,4: 47 may giat say",
+      "amount_m": 1144.99,
+      "date": "Gần đây"
+    },
+    {
+      "kind": "Factory",
       "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
@@ -687,16 +697,6 @@
       "desc": "ĐƠN ĐẶT HÀNG ĐỒ RỜI (LẦN 7) - khối lượng bổ sung",
       "amount_m": 817.83,
       "date": "29/12/2026"
-    },
-    {
-      "kind": "Factory",
-      "status": "Released",
-      "project": "DA24136",
-      "project_short": "Tiến Bộ BP15",
-      "order_no": "DA24136.002.N-DH75",
-      "desc": "T5,6: 30 tu giay",
-      "amount_m": 482.79,
-      "date": "28/12/2026"
     },
     {
       "kind": "Site (Sub)",
