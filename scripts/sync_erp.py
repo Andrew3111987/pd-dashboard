@@ -209,8 +209,16 @@ def sync_from_erp(user: str, password: str) -> dict:
 def merge_data(erp: dict) -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     now = datetime.now(VN_TZ)
+    now_iso = now.isoformat(timespec="seconds")
     data["meta"]["updated_at"] = now.strftime("%Y-%m-%d %H:%M +07:00 (Auto Remote)")
     data["meta"]["report_date"] = now.strftime("%Y-%m-%d")
+    timestamps = data["meta"].setdefault("timestamps", {})
+    timestamps["erp_synced_at"] = now_iso
+    timestamps["approvals_synced_at"] = now_iso
+    if erp["orders"]:
+        timestamps["orders_synced_at"] = now_iso
+    if erp["manpower"]:
+        timestamps["manpower_synced_at"] = now_iso
 
     # Update ERP tender & completion per project
     total_tender_7 = 0.0
@@ -234,6 +242,7 @@ def merge_data(erp: dict) -> None:
                 proj["erp"]["tender_value_b"] = round(t_sum, 2)
                 proj["erp"]["output_value_b"] = round(o_sum, 2)
                 proj["erp"]["completion_pct"] = round((o_sum / t_sum) * 100, 2)
+                proj["erp"]["synced_at"] = now_iso
         if proj["erp"].get("tender_value_b"):
             total_tender_7 += proj["erp"]["tender_value_b"]
 
@@ -247,6 +256,8 @@ def merge_data(erp: dict) -> None:
             proj["manpower_today"]["bch"] = bch
             proj["manpower_today"]["workers"] = workers
             proj["manpower_today"]["sub"] = sub
+            proj["manpower_today"]["data_date"] = dt
+            proj["manpower_today"]["synced_at"] = now_iso
             proj["manpower_today"]["note"] = (
                 f"ERP {dt}: {bch} BCH + {workers} CN Alliance + {sub} NTP = {bch + workers + sub} người"
             )
@@ -262,7 +273,7 @@ def merge_data(erp: dict) -> None:
     data["pending_approvals"] = erp["approvals"]
     data["kpi_summary"]["pending_approvals_count"] = len(erp["approvals"])
 
-    DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"Synced ERP OK at {data['meta']['updated_at']}: "
         f"{len(erp['tender'])} projects, {len(erp['manpower'])} manpower rows, "

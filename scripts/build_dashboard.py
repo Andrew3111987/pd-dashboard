@@ -300,6 +300,73 @@ def build_web_app(data: dict) -> str:
     .note-banner ul {{ padding-left: 16px; margin-top: 4px; }}
     .panel {{ display: none; }}
     .panel.active {{ display: block; }}
+
+    .rt-bar {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 10px 12px; margin-bottom: 12px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 7px;
+    }}
+    .rt-top {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 700; color: var(--text);
+    }}
+    .rt-clock {{
+      display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums;
+    }}
+    .rt-chips {{
+      display: grid; grid-template-columns: 1fr; gap: 6px;
+    }}
+    @media (min-width: 768px) {{ .rt-chips {{ grid-template-columns: repeat(3, 1fr); }} }}
+    .rt-chip {{
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 6px 9px; font-size: 11px; color: var(--text);
+    }}
+    .rt-chip-left {{ display: flex; align-items: center; gap: 6px; min-width: 0; }}
+    .rt-chip-title {{ font-weight: 700; white-space: nowrap; }}
+    .rt-chip-time {{ color: var(--muted); font-size: 10.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }}
+    .rt-age {{ font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }}
+    .rt-age.fresh {{ background: var(--green-bg); color: var(--green); }}
+    .rt-age.aging {{ background: var(--amber-bg); color: var(--amber); }}
+    .rt-age.stale {{ background: var(--red-bg); color: var(--red); }}
+    .rt-dot {{
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block;
+    }}
+    .rt-dot.live {{ background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); animation: pulseDot 2s infinite; }}
+    .rt-dot.fresh {{ background: var(--green); }}
+    .rt-dot.aging {{ background: var(--amber); }}
+    .rt-dot.stale {{ background: var(--red); }}
+    @keyframes pulseDot {{
+      0%, 100% {{ opacity: 1; transform: scale(1); }}
+      50% {{ opacity: 0.55; transform: scale(0.92); }}
+    }}
+
+    .kpi-stamp {{
+      font-size: 10px; color: var(--muted); margin-top: 2px; padding-top: 4px;
+      border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 4px;
+    }}
+    .section-stamp {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 11px; margin-bottom: 10px; font-size: 11.5px; color: var(--muted);
+    }}
+    .section-stamp b {{ color: var(--text); }}
+    .alert-meta-foot {{
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      margin-top: 3px; padding-top: 6px; border-top: 1px dashed var(--border);
+      font-size: 11px; color: var(--muted);
+    }}
+    .proj-stamp-row {{
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 10.5px; color: var(--muted); margin-bottom: -4px;
+    }}
+    .dl-pill {{
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    }}
+    .dl-overdue {{ background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }}
+    .dl-today {{ background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }}
+    .dl-soon {{ background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }}
+    .dl-ok {{ background: var(--primary-bg); color: var(--primary); }}
   </style>
 </head>
 <body>
@@ -330,12 +397,14 @@ def build_web_app(data: dict) -> str:
   </div>
 
   <div class="container">
+    <div class="rt-bar" id="realtimeBar"></div>
+
     <div class="kpi-grid" id="kpiStrip"></div>
 
     <div class="alert-summary-bar" id="alertSummaryBar"></div>
 
     <div class="tabs-desktop" id="desktopTabs">
-      <button class="tab-btn active" data-tab="alerts">🚨 Cảnh Báo (12)</button>
+      <button class="tab-btn active" data-tab="alerts" id="tabAlertBtn">🚨 Cảnh Báo</button>
       <button class="tab-btn" data-tab="projects">🏗️ 7 Dự Án</button>
       <button class="tab-btn" data-tab="orders">📦 Đặt Hàng ERP</button>
       <button class="tab-btn" data-tab="approvals" id="tabApprovalBtn">✅ Chờ Duyệt</button>
@@ -343,6 +412,7 @@ def build_web_app(data: dict) -> str:
     </div>
 
     <section id="tab-alerts" class="panel active">
+      <div class="section-stamp" id="alertsFreshness"></div>
       <div class="filters" id="alertFilters">
         <button class="pill active" data-cat="all">Tất cả cảnh báo</button>
         <button class="pill" data-cat="schedule">⏱️ Tiến độ</button>
@@ -364,6 +434,7 @@ def build_web_app(data: dict) -> str:
     </section>
 
     <section id="tab-orders" class="panel">
+      <div class="section-stamp" id="ordersFreshness"></div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -377,11 +448,12 @@ def build_web_app(data: dict) -> str:
     </section>
 
     <section id="tab-approvals" class="panel">
+      <div class="section-stamp" id="approvalsFreshness"></div>
       <div class="card" style="margin-bottom:12px;">
         <div class="card-head">
           <div>
             <div class="card-title">Danh sách chờ GĐDA phê duyệt trên Alliance ERP</div>
-            <div class="card-meta">Ưu tiên xử lý ngay đơn hàng nhà máy DA26041.001.N-DH79 (Sonasea Public) và 13 phiếu OT tồn đọng.</div>
+            <div class="card-meta" id="approvalsSummaryMeta"></div>
           </div>
           <a class="btn btn-primary" href="https://alliancevn.company/Account/PendingApprovals" target="_blank">Mở ERP →</a>
         </div>
@@ -401,7 +473,7 @@ def build_web_app(data: dict) -> str:
         <div class="card-head">
           <div>
             <div class="card-title">Báo cáo chuẩn 6 mục (Thứ 3 hằng tuần & rà soát T2/T5)</div>
-            <div class="card-meta">Tổng hợp trực tiếp từ ERP, Gmail & KPI thực tế — không tự dự đoán số liệu.</div>
+            <div class="card-meta" id="reportFreshnessMeta">Tổng hợp trực tiếp từ ERP, Gmail & KPI thực tế — không tự dự đoán số liệu.</div>
           </div>
           <button class="btn btn-primary" onclick="copyWeeklyReport()">📋 Copy báo cáo</button>
         </div>
@@ -424,6 +496,135 @@ def build_web_app(data: dict) -> str:
     let DATA = {data_json};
     let currentAlertCat = "all";
     let currentRisk = "all";
+    let lastAutoFetchMs = 0;
+
+    function getTimestamps() {{
+      const ts = (DATA.meta && DATA.meta.timestamps) || {{}};
+      return {{
+        erp: ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at),
+        gmail: ts.gmail_compiled_at || "2026-12-28T15:45:00+07:00",
+        kpi: ts.kpi_as_of || "2026-12-27T23:59:00+07:00",
+        kpiLabel: ts.kpi_label || "KPI T12 tạm tính đến 27/12 (SLTH/NT 20/12)",
+        orders: ts.orders_synced_at || ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at),
+        approvals: ts.approvals_synced_at || ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at),
+        manpower: ts.manpower_synced_at || ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at)
+      }};
+    }}
+
+    function parseFallbackUpdatedAt(str) {{
+      if (!str) return null;
+      const m = String(str).match(/(\\d{{4}}-\\d{{2}}-\\d{{2}})\\s+(\\d{{2}}:\\d{{2}})/);
+      return m ? `${{m[1]}}T${{m[2]}}:00+07:00` : null;
+    }}
+
+    function fmtVNTime(iso, withYear) {{
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      const parts = new Intl.DateTimeFormat("vi-VN", {{
+        timeZone: "Asia/Ho_Chi_Minh",
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }}).formatToParts(d).reduce((acc, p) => {{ acc[p.type] = p.value; return acc; }}, {{}});
+      return withYear
+        ? `${{parts.hour}}:${{parts.minute}} · ${{parts.day}}/${{parts.month}}/${{parts.year}}`
+        : `${{parts.day}}/${{parts.month}} ${{parts.hour}}:${{parts.minute}}`;
+    }}
+
+    function fmtNowVN() {{
+      const d = new Date();
+      const parts = new Intl.DateTimeFormat("vi-VN", {{
+        timeZone: "Asia/Ho_Chi_Minh",
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }}).formatToParts(d).reduce((acc, p) => {{ acc[p.type] = p.value; return acc; }}, {{}});
+      return `${{parts.hour}}:${{parts.minute}}:${{parts.second}} · ${{parts.day}}/${{parts.month}}/${{parts.year}}`;
+    }}
+
+    function getRelativeAge(iso) {{
+      if (!iso) return {{ text: "không rõ", level: "aging" }};
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return {{ text: "không rõ", level: "aging" }};
+      const diffMin = Math.max(0, Math.floor((Date.now() - d.getTime()) / 60000));
+      let text;
+      if (diffMin < 2) text = "vừa cập nhật";
+      else if (diffMin < 60) text = `${{diffMin}} phút trước`;
+      else if (diffMin < 1440) {{
+        const h = Math.floor(diffMin / 60);
+        const m = diffMin % 60;
+        text = m >= 10 && h < 6 ? `${{h}}g ${{m}}p trước` : `${{h}} giờ trước`;
+      }} else {{
+        const days = Math.floor(diffMin / 1440);
+        const remH = Math.floor((diffMin % 1440) / 60);
+        text = remH >= 2 && days < 3 ? `${{days}} ngày ${{remH}}g trước` : `${{days}} ngày trước`;
+      }}
+      const level = diffMin < 360 ? "fresh" : (diffMin < 1440 ? "aging" : "stale");
+      return {{ text, level }};
+    }}
+
+    function fmtDeadlineBadge(ymd) {{
+      if (!ymd) return "";
+      const nowParts = new Intl.DateTimeFormat("en-CA", {{
+        timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
+      }}).format(new Date());
+      const todayUtc = Date.parse(nowParts + "T00:00:00Z");
+      const targetUtc = Date.parse(ymd + "T00:00:00Z");
+      if (Number.isNaN(todayUtc) || Number.isNaN(targetUtc)) return "";
+      const diffDays = Math.round((targetUtc - todayUtc) / 86400000);
+      const [y, m, d] = ymd.split("-");
+      const shortDate = `${{d}}/${{m}}`;
+      if (diffDays < 0) return `<span class="dl-pill dl-overdue">⏰ Quá hạn ${{Math.abs(diffDays)}} ngày (${{shortDate}})</span>`;
+      if (diffDays === 0) return `<span class="dl-pill dl-today">🔥 Hạn hôm nay (${{shortDate}})</span>`;
+      if (diffDays <= 3) return `<span class="dl-pill dl-soon">⏳ Còn ${{diffDays}} ngày (${{shortDate}})</span>`;
+      return `<span class="dl-pill dl-ok">📅 Hạn ${{shortDate}} (còn ${{diffDays}} ngày)</span>`;
+    }}
+
+    function renderRealtimeBar() {{
+      const ts = getTimestamps();
+      const erpAge = getRelativeAge(ts.erp);
+      const gmailAge = getRelativeAge(ts.gmail);
+      const kpiAge = getRelativeAge(ts.kpi);
+      const bar = document.getElementById("realtimeBar");
+      if (!bar) return;
+      bar.innerHTML = `
+        <div class="rt-top">
+          <span class="rt-clock"><span class="rt-dot live"></span> Giờ thực tế (VN): <span id="liveClockVal">${{fmtNowVN()}}</span></span>
+          <span style="font-size:11px;color:var(--muted);font-weight:600;">Tự động làm mới khi mở app</span>
+        </div>
+        <div class="rt-chips">
+          <div class="rt-chip">
+            <div class="rt-chip-left">
+              <span class="rt-dot ${{erpAge.level}}"></span>
+              <div>
+                <div class="rt-chip-title">⚡ ERP Live</div>
+                <div class="rt-chip-time">${{fmtVNTime(ts.erp)}}</div>
+              </div>
+            </div>
+            <span class="rt-age ${{erpAge.level}}">${{erpAge.text}}</span>
+          </div>
+          <div class="rt-chip">
+            <div class="rt-chip-left">
+              <span class="rt-dot ${{gmailAge.level}}"></span>
+              <div>
+                <div class="rt-chip-title">📧 Gmail · Cảnh báo · 6 mục</div>
+                <div class="rt-chip-time">${{fmtVNTime(ts.gmail)}}</div>
+              </div>
+            </div>
+            <span class="rt-age ${{gmailAge.level}}">${{gmailAge.text}}</span>
+          </div>
+          <div class="rt-chip">
+            <div class="rt-chip-left">
+              <span class="rt-dot ${{kpiAge.level}}"></span>
+              <div>
+                <div class="rt-chip-title">📊 KPI T12</div>
+                <div class="rt-chip-time">Đến 27/12 (SLTH/NT 20/12)</div>
+              </div>
+            </div>
+            <span class="rt-age ${{kpiAge.level}}">${{kpiAge.text}}</span>
+          </div>
+        </div>
+      `;
+    }}
 
     function showToast(msg) {{
       const el = document.getElementById("toast");
@@ -433,55 +634,84 @@ def build_web_app(data: dict) -> str:
       window.__toastTimer = setTimeout(() => {{ el.style.display = "none"; }}, 3200);
     }}
     function openUpdateSheet() {{
+      const ts = getTimestamps();
+      const erpAge = getRelativeAge(ts.erp);
       document.getElementById("modalUpdatedInfo").textContent =
-        `Bản hiện tại cập nhật lúc: ${{DATA.meta.updated_at}}. Chọn tải lại ngay hoặc chạy đồng bộ ERP từ xa trên đám mây.`;
+        `ERP đồng bộ gần nhất: ${{fmtVNTime(ts.erp, true)}} (${{erpAge.text}}). Gmail/Cảnh báo tổng hợp: ${{fmtVNTime(ts.gmail, true)}}.`;
       document.getElementById("updateModal").classList.add("open");
     }}
     function closeUpdateSheet() {{
       document.getElementById("updateModal").classList.remove("open");
     }}
-    async function refreshDataNow() {{
-      closeUpdateSheet();
+    async function refreshDataNow(silent) {{
+      if (!silent) closeUpdateSheet();
       const btn = document.getElementById("refreshBtn");
-      btn.classList.add("spinning");
-      btn.textContent = "⏳ Đang tải...";
+      if (!silent) {{
+        btn.classList.add("spinning");
+        btn.textContent = "⏳ Đang tải...";
+      }}
       try {{
         const res = await fetch(`./data/dashboard-data.json?t=${{Date.now()}}`, {{ cache: "no-store" }});
         if (!res.ok) throw new Error("HTTP " + res.status);
-        DATA = await res.json();
+        const fresh = await res.json();
+        const changed = !DATA.meta || fresh.meta.updated_at !== DATA.meta.updated_at;
+        DATA = fresh;
+        lastAutoFetchMs = Date.now();
         renderAll();
-        showToast("✅ Đã cập nhật dữ liệu: " + DATA.meta.updated_at);
+        if (!silent) {{
+          showToast("✅ Đã cập nhật dữ liệu mới nhất: " + fmtVNTime(getTimestamps().erp, true));
+        }} else if (changed) {{
+          showToast("⚡ Đã tự động cập nhật bản ERP lúc " + fmtVNTime(getTimestamps().erp));
+        }}
       }} catch (err) {{
-        showToast("⚠️ Không tải được bản mới — đang dùng dữ liệu sẵn có.");
+        if (!silent) showToast("⚠️ Không tải được bản mới — đang dùng dữ liệu sẵn có.");
       }} finally {{
-        btn.classList.remove("spinning");
-        btn.textContent = "🔄 Cập nhật";
+        if (!silent) {{
+          btn.classList.remove("spinning");
+          btn.textContent = "🔄 Cập nhật";
+        }}
       }}
     }}
 
     function renderAll() {{
+      const ts = getTimestamps();
+      const erpAge = getRelativeAge(ts.erp);
+      const gmailAge = getRelativeAge(ts.gmail);
+
       document.getElementById("updatedMeta").textContent =
-        `${{DATA.meta.director}} · Cập nhật: ${{DATA.meta.updated_at}}`;
+        `${{DATA.meta.director}} · ERP: ${{fmtVNTime(ts.erp)}} (${{erpAge.text}})`;
+
+      renderRealtimeBar();
 
       const k = DATA.kpi_summary;
+      const pendingList = DATA.pending_approvals || [];
+      const urgentCount = pendingList.filter(a => a.priority === "urgent").length;
+      const otCount = pendingList.length - urgentCount;
+      const approvalSub = pendingList.length === 0
+        ? "Không còn mục tồn đọng"
+        : (urgentCount > 0 ? `${{urgentCount}} ĐH khẩn + ${{otCount}} phiếu khác` : `${{otCount}} phiếu OT chờ duyệt`);
+
       document.getElementById("headerApprovalBtn").textContent = `ERP Duyệt (${{k.pending_approvals_count}})`;
       document.getElementById("tabApprovalBtn").textContent = `✅ Chờ Duyệt (${{k.pending_approvals_count}})`;
+      const alerts = DATA.alerts || [];
+      document.getElementById("tabAlertBtn").textContent = `🚨 Cảnh Báo (${{alerts.length}})`;
+
       const kpis = [
-        {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", cls: "c-primary" }},
-        {{ label: "SLTH T12 (đến 20/12)", val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, cls: "c-red" }},
-        {{ label: "SLNT T12 (đến 20/12)", val: k.slnt_pct + "%", sub: `${{k.slnt_actual_b}} / ${{k.slnt_plan_b}} tỷ`, cls: "c-amber" }},
-        {{ label: "Lương CN (chuẩn ≤12%)", val: k.labor_cost_pct + "%", sub: "Kỳ 11/11–10/12", cls: k.labor_cost_pct > 12 ? "c-red" : "c-green" }},
-        {{ label: "ERP Chờ Duyệt", val: k.pending_approvals_count + " mục", sub: "1 ĐHNM + " + Math.max(0, k.pending_approvals_count - 1) + " OT", cls: "c-amber" }}
+        {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", stamp: `⚡ ERP: ${{fmtVNTime(ts.erp)}}`, cls: "c-primary" }},
+        {{ label: "SLTH T12 (đến 20/12)", val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, stamp: `📊 BCT Tuần 3 · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: "c-red" }},
+        {{ label: "SLNT T12 (đến 20/12)", val: k.slnt_pct + "%", sub: `${{k.slnt_actual_b}} / ${{k.slnt_plan_b}} tỷ`, stamp: `📊 BCT Tuần 3 · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: "c-amber" }},
+        {{ label: "Lương CN (chuẩn ≤12%)", val: k.labor_cost_pct + "%", sub: "Kỳ 11/11–10/12", stamp: `📊 KPI T12 · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: k.labor_cost_pct > 12 ? "c-red" : "c-green" }},
+        {{ label: "ERP Chờ Duyệt", val: k.pending_approvals_count + " mục", sub: approvalSub, stamp: `⚡ ERP: ${{fmtVNTime(ts.approvals)}} (${{erpAge.text}})`, cls: k.pending_approvals_count > 0 ? "c-amber" : "c-green" }}
       ];
       document.getElementById("kpiStrip").innerHTML = kpis.map(x => `
         <div class="kpi-card">
           <div class="kpi-label">${{x.label}}</div>
           <div class="kpi-val ${{x.cls}}">${{x.val}}</div>
           <div class="kpi-sub">${{x.sub}}</div>
+          <div class="kpi-stamp">${{x.stamp}}</div>
         </div>
       `).join("");
 
-      const alerts = DATA.alerts || [];
       const cntSchedule = alerts.filter(a => a.category === "schedule").length;
       const cntCost = alerts.filter(a => a.category === "cost").length;
       const cntQuality = alerts.filter(a => a.category === "quality").length;
@@ -497,8 +727,17 @@ def build_web_app(data: dict) -> str:
         </div>
       `;
 
+      document.getElementById("alertsFreshness").innerHTML =
+        `<span>🕒 Cảnh báo tổng hợp từ Gmail/BCT/KPI lúc <b>${{fmtVNTime(ts.gmail, true)}}</b></span>` +
+        `<span class="rt-age ${{gmailAge.level}}">${{gmailAge.text}}</span>`;
+
       renderAlerts();
       renderProjects();
+
+      const ordersAge = getRelativeAge(ts.orders);
+      document.getElementById("ordersFreshness").innerHTML =
+        `<span>⚡ Đặt hàng đồng bộ trực tiếp từ Alliance ERP lúc <b>${{fmtVNTime(ts.orders, true)}}</b></span>` +
+        `<span class="rt-age ${{ordersAge.level}}">${{ordersAge.text}}</span>`;
 
       document.getElementById("ordersBody").innerHTML = DATA.recent_orders.map(o => `
         <tr>
@@ -512,7 +751,16 @@ def build_web_app(data: dict) -> str:
         </tr>
       `).join("");
 
-      document.getElementById("approvalsBody").innerHTML = DATA.pending_approvals.map(a => `
+      const approvalsAge = getRelativeAge(ts.approvals);
+      document.getElementById("approvalsFreshness").innerHTML =
+        `<span>⚡ Danh sách chờ duyệt đồng bộ từ Alliance ERP lúc <b>${{fmtVNTime(ts.approvals, true)}}</b></span>` +
+        `<span class="rt-age ${{approvalsAge.level}}">${{approvalsAge.text}}</span>`;
+      document.getElementById("approvalsSummaryMeta").textContent =
+        pendingList.length === 0
+          ? "Hiện không còn hồ sơ nào chờ GĐDA phê duyệt trên Alliance ERP."
+          : `Hiện có ${{pendingList.length}} mục chờ duyệt (${{approvalSub}}) — cập nhật theo ERP lúc ${{fmtVNTime(ts.approvals, true)}}.`;
+
+      document.getElementById("approvalsBody").innerHTML = pendingList.map(a => `
         <tr>
           <td><b>${{a.doc_no}}</b></td>
           <td><span class="tag ${{a.priority === 'urgent' ? 'tag-urgent' : 'tag-pending'}}">${{a.type}}</span></td>
@@ -522,10 +770,16 @@ def build_web_app(data: dict) -> str:
         </tr>
       `).join("");
 
+      document.getElementById("reportFreshnessMeta").textContent =
+        `⚡ ERP đồng bộ: ${{fmtVNTime(ts.erp, true)}} (${{erpAge.text}}) · 📧 Gmail/BCT 6 mục: ${{fmtVNTime(ts.gmail, true)}} (${{gmailAge.text}}).`;
+
       document.getElementById("reportContainer").innerHTML = DATA.projects.map((p, idx) => `
         <div class="card">
           <div class="card-head">
-            <div class="card-title">${{idx+1}}. ${{p.name}} (${{p.codes.join(", ")}})</div>
+            <div>
+              <div class="card-title">${{idx+1}}. ${{p.name}} (${{p.codes.join(", ")}})</div>
+              <div class="card-meta">🕒 Tổng hợp 6 mục: ${{fmtVNTime(p.compiled_at || ts.gmail)}} · ⚡ ERP: ${{p.erp.synced_at ? fmtVNTime(p.erp.synced_at) : "Chưa mở mã"}}</div>
+            </div>
             <span class="badge ${{p.risk}}">${{p.risk_label}}</span>
           </div>
           <div class="six-grid">
@@ -540,14 +794,20 @@ def build_web_app(data: dict) -> str:
       `).join("");
 
       document.getElementById("notesBox").innerHTML =
-        `<strong>Ghi chú nguồn dữ liệu (${{DATA.meta.sources.join(" · ")}}):</strong><ul>` +
+        `<strong>Ghi chú nguồn dữ liệu (⚡ ERP: ${{fmtVNTime(ts.erp, true)}} · 📧 Gmail/BCT: ${{fmtVNTime(ts.gmail, true)}} · ${{ts.kpiLabel}}):</strong><ul>` +
         DATA.meta.notes.map(n => `<li>${{n}}</li>`).join("") + `</ul>`;
     }}
 
     function renderAlerts() {{
+      const ts = getTimestamps();
       const alerts = DATA.alerts || [];
       const list = alerts.filter(a => currentAlertCat === "all" || a.category === currentAlertCat);
-      document.getElementById("alertsGrid").innerHTML = list.map(a => `
+      document.getElementById("alertsGrid").innerHTML = list.map(a => {{
+        const compiledIso = a.compiled_at || ts.gmail;
+        const age = getRelativeAge(compiledIso);
+        const dlHtml = fmtDeadlineBadge(a.deadline);
+        const srcText = a.source ? ` · Nguồn: ${{a.source}}` : "";
+        return `
         <div class="alert-card ${{a.severity}}">
           <div class="alert-head">
             <span class="alert-cat cat-${{a.category}}">${{a.category_label}} · ${{a.severity === 'critical' ? 'KHẨN CẤP' : 'CẢNH BÁO'}}</span>
@@ -556,8 +816,12 @@ def build_web_app(data: dict) -> str:
           <div class="alert-title">${{a.title}}</div>
           <div class="alert-detail">${{a.detail}}</div>
           <div class="alert-action">👉 <b>Hành động:</b> ${{a.action}}</div>
-        </div>
-      `).join("");
+          <div class="alert-meta-foot">
+            <span>🕒 Tổng hợp: <b>${{fmtVNTime(compiledIso)}}</b> (${{age.text}})${{srcText}}</span>
+            ${{dlHtml}}
+          </div>
+        </div>`;
+      }}).join("");
     }}
 
     function jumpAlert(cat) {{
@@ -570,8 +834,16 @@ def build_web_app(data: dict) -> str:
     }}
 
     function renderProjects() {{
+      const ts = getTimestamps();
+      const erpAge = getRelativeAge(ts.erp);
+      const gmailAge = getRelativeAge(ts.gmail);
       document.getElementById("constructionOverview").innerHTML = `
         <h2>🏗️ Bảng nhanh Tình trạng Thi công 7 Dự án</h2>
+        <div style="font-size:11px;color:var(--muted);margin:-4px 0 9px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span>⚡ ERP: <b>${{fmtVNTime(ts.erp)}}</b> (${{erpAge.text}})</span>
+          <span>·</span>
+          <span>📧 Hiện trường/BCT: <b>${{fmtVNTime(ts.gmail)}}</b> (${{gmailAge.text}})</span>
+        </div>
         <div class="const-mini-grid">
           ${{DATA.projects.map(p => {{
             const cs = p.construction_status || {{ status_badge: p.stage, status_level: "blue" }};
@@ -597,6 +869,10 @@ def build_web_app(data: dict) -> str:
           ? `${{(p.manpower_today.bch||0)+(p.manpower_today.workers||0)+(p.manpower_today.sub||0)}} ng`
           : "Xem ghi chú";
         const barPct = Math.min(100, Math.max(0, p.erp.completion_pct || 0));
+        const erpStampIso = p.erp.synced_at || (p.erp.tender_value_b != null ? ts.erp : null);
+        const erpStampText = erpStampIso ? `⚡ ERP: ${{fmtVNTime(erpStampIso)}} (${{getRelativeAge(erpStampIso).text}})` : "⚡ Chưa mở mã ERP";
+        const projCompiledIso = p.compiled_at || ts.gmail;
+        const projCompiledAge = getRelativeAge(projCompiledIso);
         return `
         <div class="card">
           <div class="card-head">
@@ -605,6 +881,11 @@ def build_web_app(data: dict) -> str:
               <div class="card-meta">${{p.codes.join(", ")}} · ${{p.client}} · ${{p.stage}}</div>
             </div>
             <span class="badge ${{p.risk}}">${{p.risk_label}}</span>
+          </div>
+
+          <div class="proj-stamp-row">
+            <span>${{erpStampText}}</span>
+            <span>🕒 BCT/Gmail: ${{fmtVNTime(projCompiledIso)}} (${{projCompiledAge.text}})</span>
           </div>
 
           <div class="metrics-row">
@@ -638,7 +919,7 @@ def build_web_app(data: dict) -> str:
           </div>
 
           <details>
-            <summary>Xem chi tiết 6 mục kiểm soát</summary>
+            <summary>Xem chi tiết 6 mục kiểm soát (tổng hợp ${{fmtVNTime(projCompiledIso)}})</summary>
             <div class="six-grid">
               <div class="six-item"><b>1. Tiến độ thi công</b>${{p.six_points.progress}}</div>
               <div class="six-item"><b>2. Sản lượng TH / NT</b>${{p.six_points.output}}</div>
@@ -653,6 +934,23 @@ def build_web_app(data: dict) -> str:
     }}
 
     renderAll();
+
+    // Live 1-second Vietnam clock + 30-second relative age refresh
+    setInterval(() => {{
+      const el = document.getElementById("liveClockVal");
+      if (el) el.textContent = fmtNowVN();
+    }}, 1000);
+    setInterval(() => {{
+      renderAll();
+    }}, 30000);
+
+    // Automatically fetch latest dashboard-data.json on load and when returning to app (avoids stale PWA cache)
+    refreshDataNow(true);
+    document.addEventListener("visibilitychange", () => {{
+      if (document.visibilityState === "visible" && Date.now() - lastAutoFetchMs > 120000) {{
+        refreshDataNow(true);
+      }}
+    }});
 
     function switchTab(tab) {{
       document.querySelectorAll(".panel").forEach(el => el.classList.remove("active"));
@@ -683,7 +981,12 @@ def build_web_app(data: dict) -> str:
     );
 
     function copyWeeklyReport() {{
-      const lines = [`BÁO CÁO TỔNG HỢP 7 DỰ ÁN — ${{DATA.meta.report_date}}`, ""];
+      const ts = getTimestamps();
+      const lines = [
+        `BÁO CÁO TỔNG HỢP 7 DỰ ÁN — ${{DATA.meta.report_date}}`,
+        `Đồng bộ ERP: ${{fmtVNTime(ts.erp, true)}} | Tổng hợp Gmail/BCT: ${{fmtVNTime(ts.gmail, true)}}`,
+        ""
+      ];
       DATA.projects.forEach((p, i) => {{
         lines.push(`${{i+1}}. ${{p.name}} (${{p.codes.join(", ")}})`);
         lines.push(`  1/ Tiến độ: ${{p.six_points.progress}} | Hạn: ${{p.handover_deadline}}`);
@@ -694,7 +997,7 @@ def build_web_app(data: dict) -> str:
         lines.push(`  6/ Vướng mắc: ${{p.six_points.issues}}`);
         lines.push("");
       }});
-      navigator.clipboard.writeText(lines.join("\\n")).then(() => alert("Đã copy báo cáo 6 mục!"));
+      navigator.clipboard.writeText(lines.join("\\n")).then(() => showToast("📋 Đã copy báo cáo 6 mục kèm mốc thời gian!"));
     }}
   </script>
 </body>
@@ -702,17 +1005,36 @@ def build_web_app(data: dict) -> str:
 """
 
 
+def _fmt_iso_short(iso_str: str) -> str:
+    if not iso_str:
+        return "—"
+    try:
+        # Format YYYY-MM-DDTHH:MM:SS+07:00 -> DD/MM HH:MM
+        date_part, time_part = iso_str.split("T")
+        y, m, d = date_part.split("-")
+        hh_mm = time_part[:5]
+        return f"{d}/{m} {hh_mm}"
+    except Exception:
+        return iso_str
+
+
 def build_email_digest(data: dict) -> str:
     k = data["kpi_summary"]
+    ts = data.get("meta", {}).get("timestamps", {})
+    erp_time = _fmt_iso_short(ts.get("erp_synced_at", "")) if ts.get("erp_synced_at") else data["meta"]["updated_at"]
+    gmail_time = _fmt_iso_short(ts.get("gmail_compiled_at", ""))
     alerts = data.get("alerts", [])
     alert_items = []
     for a in alerts:
         color = "#dc2626" if a["severity"] == "critical" else "#d97706"
         bg = "#fef2f2" if a["severity"] == "critical" else "#fffbeb"
+        a_time = _fmt_iso_short(a.get("compiled_at") or ts.get("gmail_compiled_at", ""))
+        a_src = f" · {a['source']}" if a.get("source") else ""
         alert_items.append(
             f'<div style="background:{bg};border-left:4px solid {color};padding:8px 10px;margin-bottom:8px;font-size:12px;">'
             f'<b style="color:{color};">[{a["category_label"]}] {a["project"]}:</b> {a["title"]}<br>'
-            f'<span style="color:#334155;">👉 {a["action"]}</span></div>'
+            f'<span style="color:#334155;">👉 {a["action"]}</span><br>'
+            f'<span style="color:#64748b;font-size:10.5px;">🕒 Tổng hợp: {a_time}{a_src}</span></div>'
         )
     return f"""<!DOCTYPE html>
 <html lang="vi">
@@ -720,7 +1042,7 @@ def build_email_digest(data: dict) -> str:
   <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;">
     <div style="background:#0284c7;color:#ffffff;padding:18px 20px;">
       <div style="font-size:18px;font-weight:800;">📊 PD Command Dashboard — {data['meta']['report_date']}</div>
-      <div style="font-size:12px;color:#e0f2fe;margin-top:4px;">Tổng hợp từ Alliance ERP · Gmail · KPI ({data['meta']['updated_at']})</div>
+      <div style="font-size:12px;color:#e0f2fe;margin-top:4px;">⚡ ERP: {erp_time} · 📧 Gmail/BCT: {gmail_time} ({data['meta']['updated_at']})</div>
     </div>
     <div style="padding:16px 20px;">
       <div style="text-align:center;margin-bottom:16px;">
