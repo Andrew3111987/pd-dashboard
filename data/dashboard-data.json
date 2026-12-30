@@ -854,5 +854,172 @@
       "amount_m": 3.47,
       "date": "Gần đây"
     }
+  ],
+  "recent_emails": [
+    {
+      "date_iso": "2026-12-29T22:19:25+07:00",
+      "date_display": "29/12 22:19",
+      "sender": "Nguyen Trung Hieu",
+      "subject": "RE: PCT : báo cáo sản lượng thi công, sản lượng nghiệm thu tuần 4 tháng 12 (20–27/12)",
+      "project_id": "general",
+      "project_name": "Toàn khu vực / Chung",
+      "tag": "BCT Sản lượng",
+      "priority": "high",
+      "snippet": "Gửi anh Tín báo cáo SL thi công, SL nghiệm thu, thu tiền, lương CN các dự án Tuần 4 tháng 12.2026 kèm 3 file Excel tổng hợp.",
+      "attachments": [
+        "PTC-BCT SLDT-THANG 12.2026_T4.xlsx",
+        "PTC-BC SAN LUONG DOANH THU NGAN SACH-THANG 12_T4.xlsx",
+        "2026.Workload.xlsx"
+      ]
+    },
+    {
+      "date_iso": "2026-12-29T22:09:54+07:00",
+      "date_display": "29/12 22:09",
+      "sender": "Nguyen Trung Hieu",
+      "subject": "RE: PTC-BCT-SẢN LƯỢNG DOANH THU - THÁNG 12.2026-TUẦN 4",
+      "project_id": "sonasea",
+      "project_name": "Sonasea & Sailing & Tiến Bộ",
+      "tag": "BCT Sản lượng",
+      "priority": "high",
+      "snippet": "Cảnh báo sản lượng còn lại lớn: Sailing HL còn 199 tỷ; Sonasea Hotel còn 38 tỷ & Public còn 57 tỷ phải xong T1/2027; Tiến Bộ Plaza còn 162 tỷ (T4/2027).",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T21:43:38+07:00",
+      "date_display": "29/12 21:43",
+      "sender": "Ban QLDA Nha Trang (CEO)",
+      "subject": "SNS-CEONT-CTHT-ALLIANCE-Lắp đặt tivi khu Gym, Kid, thi công trần thạch cao Ballroom",
+      "project_id": "sonasea",
+      "project_name": "Sonasea Nha Trang",
+      "tag": "CĐT / BQLDA",
+      "priority": "high",
+      "snippet": "Ban QLDA CEO phát hành CTHT số 2912.2026.CTHT.ALLIANCE về việc lắp đặt tivi khu Gym, Kid và thi công trần thạch cao Ballroom.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T19:52:07+07:00",
+      "date_display": "29/12 19:52",
+      "sender": "Huynh Truong Kien (P.QS)",
+      "subject": "RE: TÌNH TRẠNG THANH TOÁN VÀ KIỂM TRA HỒ SƠ QUYẾT TOÁN - BIM GROUP",
+      "project_id": "sailing",
+      "project_name": "Sailing Hạ Long",
+      "tag": "Thanh toán / P.QS",
+      "priority": "high",
+      "snippet": "Phòng TQT BIM thông báo BLĐ duyệt PA2 thanh toán 2,15 tỷ cho các HĐ cũ tồn đọng; lưu ý giá trị quyết toán âm SLVR.HĐ.288 & PQRG.HĐ.98 sẽ khấu trừ vào Hyatt hoặc Sailing.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T19:41:01+07:00",
+      "date_display": "29/12 19:41",
+      "sender": "Huynh Truong Kien (P.QS)",
+      "subject": "[P.QS]- BÁO CÁO TÌNH TRẠNG THANH TOÁN CÁC CÔNG TRÌNH - 29.12.2026",
+      "project_id": "general",
+      "project_name": "Toàn khu vực / Chung",
+      "tag": "Thanh toán / P.QS",
+      "priority": "high",
+      "snippet": "Báo cáo tình trạng Claim/thanh toán toàn công ty đến 29/12: Sonasea đã TT 51,9%, Sailing 42,4%, Tiến Bộ 23,3%, Hồ Tràm 31,0% (10,22 tỷ đã duyệt chưa TT).",
+      "attachments": [
+        "291226. THEO DOI TINH TRANG THANH TOAN CAC DU AN.xlsx"
+      ]
+    },
+    {
+      "date_iso": "2026-12-29T19:34:32+07:00",
+      "date_display": "29/12 19:34",
+      "sender": "Le Thi Phai",
+      "subject": "PTC-BÁO CÁO TUẦN PD - TUẦN 4 THÁNG 12.2026",
+      "project_id": "general",
+      "project_name": "Toàn khu vực / Chung",
+      "tag": "BCT Sản lượng",
+      "priority": "high",
+      "snippet": "Tuần 4 toàn công ty: SLTH 16,38 tỷ (20% KH tuần), SLNT 55,27 tỷ (81% KH tuần), thu tiền đến 29/12 đạt 48 tỷ.",
+      "attachments": [
+        "PTC-BC SAN LUONG DOANH THU NGAN SACH-THANG 12_T4.xlsx",
+        "2026.Workload.xlsx"
+      ]
+    },
+    {
+      "date_iso": "2026-12-29T18:19:48+07:00",
+      "date_display": "29/12 18:19",
+      "sender": "Nguyen Dinh Quan (QHTK1 BRG)",
+      "subject": "RE: Westin_MUR_Duyệt VLHT&Shopdrawing 28.12.26",
+      "project_id": "westin",
+      "project_name": "Westin (269 Kim Mã)",
+      "tag": "Mẫu / QA-QC",
+      "priority": "high",
+      "snippet": "WD-02 đã duyệt; cần trình lại ME-01 (catalogue màu mạ), SF-02 (woven vinyl đúng spec), SF-01 (ảnh slab đá), FB-05/06/07 trước Thứ Tư 06/01/2027.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T17:56:56+07:00",
+      "date_display": "29/12 17:56",
+      "sender": "Nguyen Thi Loc Ni (KSCP)",
+      "subject": "[kscp].26.041. SONASEA NHA TRANG PUBLIC - PO26-3511 - CC NẮP THĂM TRẦN",
+      "project_id": "sonasea",
+      "project_name": "Sonasea Nha Trang",
+      "tag": "Đặt hàng / KSCP",
+      "priority": "normal",
+      "snippet": "Phòng KSCP bàn giao PO26-3511 cung cấp nắp thăm trần Vĩnh Tường YHL cho gói Sonasea Public.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T17:38:33+07:00",
+      "date_display": "29/12 17:38",
+      "sender": "Nguyen Vu Nhu Quynh (KSCP)",
+      "subject": "[kscp] DA25.328 - SAILING HALONG - PO26-3518 - THẠCH CAO SƠN NƯỚC",
+      "project_id": "sailing",
+      "project_name": "Sailing Hạ Long",
+      "tag": "Đặt hàng / KSCP",
+      "priority": "normal",
+      "snippet": "KSCP bàn giao PO26-3518 CCLD thạch cao sơn nước, nắp thăm PMI.12, 16 (Hải Khánh) cho Sailing Hạ Long.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T17:32:32+07:00",
+      "date_display": "29/12 17:32",
+      "sender": "Bui Thi Thu Thuy Em",
+      "subject": "PTC_26036+26041_SNS NT - ĐỀ NGHỊ TẠM ỨNG + GIẢI CHI LƯƠNG NHÓM LÊ DUY CƯỜNG",
+      "project_id": "sonasea",
+      "project_name": "Sonasea Nha Trang",
+      "tag": "Nhân sự / Lương",
+      "priority": "normal",
+      "snippet": "Đề nghị duyệt giải chi 07–12/12 (51,47tr), 13–19/12 (51,39tr) và tạm ứng lương 69,90tr nhóm Lê Duy Cường.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T17:27:25+07:00",
+      "date_display": "29/12 17:27",
+      "sender": "Tran Thi Huong Thuy (DT)",
+      "subject": "RE: PM - 26.074 - DA WI HN - WOVEN VINYL SF-02 - KIỂM TRA NGÂN SÁCH",
+      "project_id": "westin",
+      "project_name": "Westin (269 Kim Mã)",
+      "tag": "Mẫu / QA-QC",
+      "priority": "normal",
+      "snippet": "SF-02: đơn giá tender 800.000đ/m², Casafabric báo 750.000đ/m² (giống 100% mẫu gốc), nằm trong ngân sách không phát sinh.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T16:59:18+07:00",
+      "date_display": "29/12 16:59",
+      "sender": "Đặng Thị Phượng (Ban QLDA BIM)",
+      "subject": "QNSV - Biên bản họp giao ban Ban QLDA & Nhà thầu Khu Villas/Hotel ngày 25–26/12",
+      "project_id": "sailing",
+      "project_name": "Sailing Hạ Long",
+      "tag": "CĐT / BQLDA",
+      "priority": "high",
+      "snippet": "Ban QLDA QNSV phát hành biên bản họp giao ban ngày 25/12 & 26/12/2026, đề nghị nhà thầu bám sát các mốc cam kết.",
+      "attachments": []
+    },
+    {
+      "date_iso": "2026-12-29T16:41:51+07:00",
+      "date_display": "29/12 16:41",
+      "sender": "Le Thi Phai",
+      "subject": "PTC_SONASEA NHA TRANG_BỔ SUNG SẢN LƯỢNG THỰC HIỆN",
+      "project_id": "sonasea",
+      "project_name": "Sonasea Nha Trang",
+      "tag": "BCT Sản lượng",
+      "priority": "high",
+      "snippet": "Lũy kế đến 27/12: Hotel SLTH 50,36 tỷ vs SLNT 54,07 tỷ (lệch âm -3,71 tỷ do chưa nhập đủ hạng mục gạch); Public SLTH 35,32 tỷ — yêu cầu BCH rà soát bổ sung.",
+      "attachments": []
+    }
   ]
 }

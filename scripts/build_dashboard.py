@@ -367,6 +367,45 @@ def build_web_app(data: dict) -> str:
     .dl-today {{ background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }}
     .dl-soon {{ background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }}
     .dl-ok {{ background: var(--primary-bg); color: var(--primary); }}
+
+    .sync-banner {{
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--primary-bg); border: 1px solid var(--primary); color: var(--text);
+      border-radius: var(--radius); padding: 10px 13px; margin-bottom: 12px; font-size: 12.5px; font-weight: 700;
+    }}
+    .sync-banner.active {{ display: flex; }}
+    .sync-banner.done {{ background: var(--green-bg); border-color: var(--green-border); color: var(--green); }}
+    .sync-banner.err {{ background: var(--red-bg); border-color: var(--red-border); color: var(--red); }}
+    .token-box {{
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; display: none; flex-direction: column; gap: 8px; font-size: 12px; color: var(--muted);
+    }}
+    .token-box.open {{ display: flex; }}
+    .token-input {{
+      width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12.5px; font-family: monospace;
+    }}
+    .token-row {{ display: flex; gap: 6px; }}
+    .rt-chip.clickable {{ cursor: pointer; }}
+    .rt-chip.clickable:active {{ transform: scale(0.99); }}
+
+    .email-card {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+    }}
+    .email-card.high {{ border-left: 4px solid var(--primary); }}
+    .email-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }}
+    .email-tag {{
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--primary-bg); color: var(--primary);
+    }}
+    .email-subj {{ font-size: 13.5px; font-weight: 800; color: var(--text); }}
+    .email-snip {{ font-size: 12px; color: var(--muted); }}
+    .email-att {{
+      display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--green);
+      background: var(--green-bg); border: 1px solid var(--green-border);
+      padding: 2px 7px; border-radius: 6px; margin-right: 4px; margin-top: 2px;
+    }}
   </style>
 </head>
 <body>
@@ -377,7 +416,7 @@ def build_web_app(data: dict) -> str:
         <p id="updatedMeta"></p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-refresh" id="refreshBtn" onclick="openUpdateSheet()">🔄 Cập nhật</button>
+        <button class="btn btn-refresh" id="refreshBtn" onclick="handleUpdateClick()">🔄 Cập nhật</button>
         <a class="btn btn-primary" id="headerApprovalBtn" href="https://alliancevn.company/Account/PendingApprovals" target="_blank">ERP Duyệt</a>
         <button class="btn" onclick="document.body.classList.toggle('dark')" title="Đổi giao diện Sáng/Tối">🌓</button>
       </div>
@@ -388,15 +427,32 @@ def build_web_app(data: dict) -> str:
 
   <div class="modal-backdrop" id="updateModal" onclick="if(event.target===this) closeUpdateSheet()">
     <div class="modal-sheet">
-      <div class="modal-title">🔄 Cập nhật dữ liệu Dashboard</div>
-      <div class="modal-sub" id="modalUpdatedInfo">Chọn tải dữ liệu mới nhất hoặc chạy đồng bộ ERP từ xa trên đám mây (không cần mở máy tính).</div>
-      <button class="btn btn-primary sheet-btn" onclick="refreshDataNow()">⚡ Tải dữ liệu mới nhất ngay</button>
-      <a class="btn btn-refresh sheet-btn" href="https://github.com/Andrew3111987/pd-dashboard/actions/workflows/daily-update.yml" target="_blank" onclick="closeUpdateSheet()">☁️ Chạy đồng bộ ERP từ xa (GitHub Actions)</a>
+      <div class="modal-title">🔄 Đồng bộ dữ liệu ERP & Gmail</div>
+      <div class="modal-sub" id="modalUpdatedInfo">Chọn đồng bộ chủ động (kéo dữ liệu ERP + Gmail mới nhất về app) hoặc tải lại bản đang có.</div>
+      <button class="btn btn-refresh sheet-btn" id="oneTapSyncBtn" onclick="triggerRemoteSyncNow()">🚀 Đồng bộ chủ động ERP + Gmail ngay</button>
+      <button class="btn btn-primary sheet-btn" onclick="refreshDataNow(false)">⚡ Tải nhanh dữ liệu mới nhất trên web</button>
+      <div class="token-box" id="tokenSetupBox">
+        <div><b>🔑 Cài đặt 1 lần để bấm Cập nhật là tự đồng bộ ERP + Gmail:</b></div>
+        <div>1. Mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:var(--primary);font-weight:700;">GitHub Token (Fine-grained)</a> → chọn repo <b>pd-dashboard</b> → bật quyền <b>Actions: Read and write</b> → Generate.</div>
+        <div>2. Dán mã vào ô dưới (chỉ lưu riêng trên máy này, không gửi ra ngoài):</div>
+        <input class="token-input" id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+        <div class="token-row">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="saveSyncToken()">💾 Lưu & Kích hoạt</button>
+          <button class="btn" onclick="clearSyncToken()">Xóa mã</button>
+        </div>
+      </div>
+      <button class="btn sheet-btn" id="toggleTokenBtn" onclick="toggleTokenSetup()">⚙️ Cài đặt kết nối đồng bộ 1 chạm</button>
+      <a class="btn sheet-btn" href="https://github.com/Andrew3111987/pd-dashboard/actions/workflows/daily-update.yml" target="_blank" onclick="closeUpdateSheet()">☁️ Mở trang GitHub Actions (thủ công)</a>
       <button class="btn sheet-btn" onclick="closeUpdateSheet()">Đóng</button>
     </div>
   </div>
 
   <div class="container">
+    <div class="sync-banner" id="syncBanner">
+      <span id="syncBannerText">⏳ Đang đồng bộ ERP & Gmail...</span>
+      <span id="syncBannerElapsed" style="font-variant-numeric:tabular-nums;">0s</span>
+    </div>
+
     <div class="rt-bar" id="realtimeBar"></div>
 
     <div class="kpi-grid" id="kpiStrip"></div>
@@ -418,6 +474,7 @@ def build_web_app(data: dict) -> str:
         <button class="pill" data-cat="schedule">⏱️ Tiến độ</button>
         <button class="pill" data-cat="cost">💰 Chi phí</button>
         <button class="pill" data-cat="quality">🛡️ Chất lượng & ATLĐ</button>
+        <button class="pill" data-cat="emails" id="emailFilterPill">📧 Email mới</button>
       </div>
       <div class="alerts-grid" id="alertsGrid"></div>
     </section>
@@ -582,20 +639,33 @@ def build_web_app(data: dict) -> str:
       return `<span class="dl-pill dl-ok">📅 Hạn ${{shortDate}} (còn ${{diffDays}} ngày)</span>`;
     }}
 
+    const GH_OWNER = "Andrew3111987";
+    const GH_REPO = "pd-dashboard";
+    const GH_WORKFLOW = "daily-update.yml";
+    const GH_PAT_KEY = "pd_dashboard_gh_pat";
+    let isRemoteSyncing = false;
+
+    function getSavedToken() {{
+      try {{ return (localStorage.getItem(GH_PAT_KEY) || "").trim(); }} catch (e) {{ return ""; }}
+    }}
+
     function renderRealtimeBar() {{
       const ts = getTimestamps();
       const erpAge = getRelativeAge(ts.erp);
       const gmailAge = getRelativeAge(ts.gmail);
       const kpiAge = getRelativeAge(ts.kpi);
+      const hasToken = Boolean(getSavedToken());
       const bar = document.getElementById("realtimeBar");
       if (!bar) return;
       bar.innerHTML = `
         <div class="rt-top">
           <span class="rt-clock"><span class="rt-dot live"></span> Giờ thực tế (VN): <span id="liveClockVal">${{fmtNowVN()}}</span></span>
-          <span style="font-size:11px;color:var(--muted);font-weight:600;">Tự động làm mới khi mở app</span>
+          <button type="button" onclick="openUpdateSheet()" style="border:none;background:none;color:var(--primary);font-size:11px;font-weight:700;cursor:pointer;padding:0;">
+            ${{hasToken ? "⚙️ Đồng bộ 1 chạm: Đã bật" : "⚙️ Cài đồng bộ 1 chạm"}}
+          </button>
         </div>
         <div class="rt-chips">
-          <div class="rt-chip">
+          <div class="rt-chip clickable" onclick="switchTab('orders')">
             <div class="rt-chip-left">
               <span class="rt-dot ${{erpAge.level}}"></span>
               <div>
@@ -605,7 +675,7 @@ def build_web_app(data: dict) -> str:
             </div>
             <span class="rt-age ${{erpAge.level}}">${{erpAge.text}}</span>
           </div>
-          <div class="rt-chip">
+          <div class="rt-chip clickable" onclick="jumpAlert('emails')">
             <div class="rt-chip-left">
               <span class="rt-dot ${{gmailAge.level}}"></span>
               <div>
@@ -615,7 +685,7 @@ def build_web_app(data: dict) -> str:
             </div>
             <span class="rt-age ${{gmailAge.level}}">${{gmailAge.text}}</span>
           </div>
-          <div class="rt-chip">
+          <div class="rt-chip clickable" onclick="switchTab('projects')">
             <div class="rt-chip-left">
               <span class="rt-dot ${{kpiAge.level}}"></span>
               <div>
@@ -634,18 +704,200 @@ def build_web_app(data: dict) -> str:
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {{ el.style.display = "none"; }}, 3200);
+      window.__toastTimer = setTimeout(() => {{ el.style.display = "none"; }}, 3600);
     }}
-    function openUpdateSheet() {{
+
+    function setSyncBanner(mode, text, elapsedSec) {{
+      const el = document.getElementById("syncBanner");
+      const txt = document.getElementById("syncBannerText");
+      const sec = document.getElementById("syncBannerElapsed");
+      if (!el) return;
+      el.className = "sync-banner" + (mode ? " active " + mode : "");
+      if (text) txt.textContent = text;
+      if (sec) sec.textContent = elapsedSec != null ? `${{elapsedSec}}s` : "";
+    }}
+
+    function handleUpdateClick() {{
+      if (isRemoteSyncing) {{
+        showToast("⏳ Đang đồng bộ ERP & Gmail, vui lòng đợi vài giây...");
+        return;
+      }}
+      if (getSavedToken()) {{
+        triggerRemoteSyncNow();
+      }} else {{
+        openUpdateSheet(true);
+      }}
+    }}
+
+    function openUpdateSheet(autoExpandToken) {{
       const ts = getTimestamps();
       const erpAge = getRelativeAge(ts.erp);
+      const gmailAge = getRelativeAge(ts.gmail);
+      const hasToken = Boolean(getSavedToken());
       document.getElementById("modalUpdatedInfo").textContent =
-        `ERP đồng bộ gần nhất: ${{fmtVNTime(ts.erp, true)}} (${{erpAge.text}}). Gmail/BCT tổng hợp: ${{fmtVNTime(ts.gmail, true)}}. (Lưu ý: GitHub Actions hiện tự đồng bộ ERP; dữ liệu Gmail/Excel cần chạy tổng hợp Gmail riêng).`;
+        `ERP: ${{fmtVNTime(ts.erp, true)}} (${{erpAge.text}}) · Gmail/BCT: ${{fmtVNTime(ts.gmail, true)}} (${{gmailAge.text}}).`;
+      document.getElementById("oneTapSyncBtn").textContent = hasToken
+        ? "🚀 Đồng bộ chủ động ERP + Gmail ngay (1 chạm)"
+        : "🔑 Cài đặt & Đồng bộ chủ động ERP + Gmail";
+      document.getElementById("toggleTokenBtn").textContent = hasToken
+        ? "⚙️ Đổi / Xóa mã kết nối 1 chạm (đang hoạt động)"
+        : "⚙️ Cài đặt kết nối đồng bộ 1 chạm";
+      document.getElementById("ghTokenInput").value = getSavedToken();
+      const box = document.getElementById("tokenSetupBox");
+      if (autoExpandToken && !hasToken) box.classList.add("open");
+      else box.classList.remove("open");
       document.getElementById("updateModal").classList.add("open");
     }}
+
     function closeUpdateSheet() {{
       document.getElementById("updateModal").classList.remove("open");
     }}
+
+    function toggleTokenSetup() {{
+      document.getElementById("tokenSetupBox").classList.toggle("open");
+    }}
+
+    function saveSyncToken() {{
+      const val = (document.getElementById("ghTokenInput").value || "").trim();
+      if (!val || val.length < 20) {{
+        showToast("⚠️ Vui lòng dán mã GitHub Token hợp lệ.");
+        return;
+      }}
+      try {{ localStorage.setItem(GH_PAT_KEY, val); }} catch (e) {{}}
+      document.getElementById("tokenSetupBox").classList.remove("open");
+      renderRealtimeBar();
+      showToast("✅ Đã lưu kết nối! Đang bắt đầu đồng bộ ERP + Gmail...");
+      triggerRemoteSyncNow();
+    }}
+
+    function clearSyncToken() {{
+      try {{ localStorage.removeItem(GH_PAT_KEY); }} catch (e) {{}}
+      document.getElementById("ghTokenInput").value = "";
+      renderRealtimeBar();
+      showToast("🗑️ Đã xóa mã kết nối trên máy này.");
+    }}
+
+    async function sleepMs(ms) {{
+      return new Promise(r => setTimeout(r, ms));
+    }}
+
+    async function triggerRemoteSyncNow() {{
+      const token = getSavedToken();
+      if (!token) {{
+        openUpdateSheet(true);
+        showToast("🔑 Cần dán mã GitHub Token 1 lần để bật đồng bộ chủ động.");
+        return;
+      }}
+      if (isRemoteSyncing) return;
+      closeUpdateSheet();
+      isRemoteSyncing = true;
+
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+      btn.textContent = "⏳ Đang đồng bộ...";
+
+      const startMs = Date.now();
+      const prevUpdated = DATA.meta && DATA.meta.updated_at;
+      const prevGmail = getTimestamps().gmail;
+      const timerId = setInterval(() => {{
+        const sec = document.getElementById("syncBannerElapsed");
+        if (sec) sec.textContent = Math.floor((Date.now() - startMs) / 1000) + "s";
+      }}, 1000);
+
+      const headers = {{
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${{token}}`,
+        "Content-Type": "application/json"
+      }};
+
+      try {{
+        setSyncBanner("running", "🚀 Đang gửi lệnh đồng bộ ERP & Gmail lên máy chủ...", 0);
+        const dispatchTime = Date.now() - 5000;
+        const resp = await fetch(
+          `https://api.github.com/repos/${{GH_OWNER}}/${{GH_REPO}}/actions/workflows/${{GH_WORKFLOW}}/dispatches`,
+          {{ method: "POST", headers, body: JSON.stringify({{ ref: "main" }}) }}
+        );
+        if (resp.status === 401 || resp.status === 403) {{
+          throw new Error("AUTH_ERROR");
+        }}
+        if (!resp.ok) {{
+          throw new Error("DISPATCH_HTTP_" + resp.status);
+        }}
+
+        setSyncBanner("running", "⏳ Đang khởi động tiến trình kéo Alliance ERP & Gmail...", Math.floor((Date.now() - startMs) / 1000));
+
+        // Poll latest workflow run until completed (up to 150s)
+        let runConclusion = null;
+        for (let i = 0; i < 30; i++) {{
+          await sleepMs(5000);
+          const rRes = await fetch(
+            `https://api.github.com/repos/${{GH_OWNER}}/${{GH_REPO}}/actions/workflows/${{GH_WORKFLOW}}/runs?per_page=1&t=${{Date.now()}}`,
+            {{ headers: {{ "Accept": "application/vnd.github+json", "Authorization": `Bearer ${{token}}` }}, cache: "no-store" }}
+          );
+          if (!rRes.ok) continue;
+          const rJson = await rRes.json();
+          const run = (rJson.workflow_runs || [])[0];
+          if (!run) continue;
+          const createdMs = Date.parse(run.created_at || "");
+          if (createdMs && createdMs < dispatchTime) continue;
+
+          if (run.status === "queued") {{
+            setSyncBanner("running", "⏳ Đang xếp hàng đồng bộ ERP & Gmail...", Math.floor((Date.now() - startMs) / 1000));
+          }} else if (run.status === "in_progress") {{
+            setSyncBanner("running", "⚙️ Đang lấy dữ liệu mới từ Alliance ERP & Gmail...", Math.floor((Date.now() - startMs) / 1000));
+          }} else if (run.status === "completed") {{
+            runConclusion = run.conclusion;
+            break;
+          }}
+        }}
+
+        if (runConclusion && runConclusion !== "success") {{
+          throw new Error("RUN_FAILED_" + runConclusion);
+        }}
+
+        // Wait for GitHub Pages to serve the freshly committed dashboard-data.json (up to 65s)
+        setSyncBanner("running", "📦 Đồng bộ xong! Đang chờ xuất bản bản mới lên app...", Math.floor((Date.now() - startMs) / 1000));
+        let updated = false;
+        for (let j = 0; j < 16; j++) {{
+          await sleepMs(4000);
+          try {{
+            const dRes = await fetch(`./data/dashboard-data.json?t=${{Date.now()}}`, {{ cache: "no-store" }});
+            if (!dRes.ok) continue;
+            const fresh = await dRes.json();
+            const freshGmail = fresh.meta && fresh.meta.timestamps && fresh.meta.timestamps.gmail_compiled_at;
+            if ((fresh.meta && fresh.meta.updated_at !== prevUpdated) || freshGmail !== prevGmail) {{
+              DATA = fresh;
+              lastAutoFetchMs = Date.now();
+              renderAll();
+              updated = true;
+              break;
+            }}
+          }} catch (e) {{}}
+        }}
+
+        if (!updated) {{
+          await refreshDataNow(true);
+        }}
+        const tsNow = getTimestamps();
+        setSyncBanner("done", `✅ Đã đồng bộ xong! ERP: ${{fmtVNTime(tsNow.erp)}} · Gmail: ${{fmtVNTime(tsNow.gmail)}}`, Math.floor((Date.now() - startMs) / 1000));
+        showToast("✅ Đồng bộ ERP & Gmail hoàn tất!");
+        setTimeout(() => setSyncBanner("", "", null), 9000);
+      }} catch (err) {{
+        const msg = String(err && err.message || err);
+        if (msg === "AUTH_ERROR") {{
+          setSyncBanner("err", "❌ Mã GitHub Token không hợp lệ hoặc thiếu quyền Actions (Read & Write). Bấm ⚙️ để cập nhật lại.", null);
+          openUpdateSheet(true);
+        }} else {{
+          setSyncBanner("err", `⚠️ Đồng bộ chưa hoàn tất (${{msg}}). Vui lòng thử lại hoặc kiểm tra GitHub Actions.`, null);
+        }}
+      }} finally {{
+        clearInterval(timerId);
+        isRemoteSyncing = false;
+        btn.classList.remove("spinning");
+        btn.textContent = "🔄 Cập nhật";
+      }}
+    }}
+
     async function refreshDataNow(silent) {{
       if (!silent) closeUpdateSheet();
       const btn = document.getElementById("refreshBtn");
@@ -699,6 +951,9 @@ def build_web_app(data: dict) -> str:
       document.getElementById("tabApprovalBtn").textContent = `✅ Chờ Duyệt (${{k.pending_approvals_count}})`;
       const alerts = DATA.alerts || [];
       document.getElementById("tabAlertBtn").textContent = `🚨 Cảnh Báo (${{alerts.length}})`;
+      const emails = DATA.recent_emails || [];
+      const emailPill = document.getElementById("emailFilterPill");
+      if (emailPill) emailPill.textContent = `📧 Email mới (${{emails.length}})`;
 
       const kpis = [
         {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", stamp: `⚡ ERP: ${{fmtVNTime(ts.erp)}}`, cls: "c-primary" }},
@@ -732,7 +987,7 @@ def build_web_app(data: dict) -> str:
       `;
 
       document.getElementById("alertsFreshness").innerHTML =
-        `<span>🕒 Cảnh báo tổng hợp từ Gmail/BCT/KPI lúc <b>${{fmtVNTime(ts.gmail, true)}}</b></span>` +
+        `<span>🕒 Gmail & Cảnh báo tổng hợp lúc <b>${{fmtVNTime(ts.gmail, true)}}</b></span>` +
         `<span class="rt-age ${{gmailAge.level}}">${{gmailAge.text}}</span>`;
 
       renderAlerts();
@@ -804,6 +1059,33 @@ def build_web_app(data: dict) -> str:
 
     function renderAlerts() {{
       const ts = getTimestamps();
+      if (currentAlertCat === "emails") {{
+        const emails = DATA.recent_emails || [];
+        if (!emails.length) {{
+          document.getElementById("alertsGrid").innerHTML =
+            `<div class="card"><div class="card-meta">Chưa có email dự án nào được đồng bộ gần đây.</div></div>`;
+          return;
+        }}
+        document.getElementById("alertsGrid").innerHTML = emails.map(em => {{
+          const age = getRelativeAge(em.date_iso);
+          const atts = (em.attachments || []).map(f => `<span class="email-att">📎 ${{f}}</span>`).join("");
+          return `
+          <div class="email-card ${{em.priority === 'high' ? 'high' : ''}}">
+            <div class="email-head">
+              <span class="email-tag">${{em.tag || "Email"}}</span>
+              <span class="alert-proj">${{em.project_name || "Dự án"}}</span>
+            </div>
+            <div class="email-subj">${{em.subject}}</div>
+            <div class="email-snip">${{em.snippet || ""}}</div>
+            ${{atts ? `<div>${{atts}}</div>` : ""}}
+            <div class="alert-meta-foot">
+              <span>📧 <b>${{em.sender}}</b></span>
+              <span>🕒 <b>${{em.date_display || fmtVNTime(em.date_iso)}}</b> (${{age.text}})</span>
+            </div>
+          </div>`;
+        }}).join("");
+        return;
+      }}
       const alerts = DATA.alerts || [];
       const list = alerts.filter(a => currentAlertCat === "all" || a.category === currentAlertCat);
       document.getElementById("alertsGrid").innerHTML = list.map(a => {{
