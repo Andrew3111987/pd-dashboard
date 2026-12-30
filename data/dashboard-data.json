@@ -2,8 +2,8 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-29 16:16 +07:00 (Auto Remote)",
-    "report_date": "2026-12-29",
+    "updated_at": "2026-12-30 07:36 +07:00 (Auto Remote)",
+    "report_date": "2026-12-30",
     "sources": [
       "Alliance ERP (alliancevn.company)",
       "Gmail + File đính kèm Excel/PDF (andrew3111987@gmail.com)",
@@ -163,15 +163,15 @@
       "handover_deadline": "30/12/2026 (cần chốt văn bản gia hạn với CĐT)",
       "erp": {
         "tender_value_b": 180.32,
-        "output_value_b": 85.68,
-        "completion_pct": 47.52,
+        "output_value_b": 89.42,
+        "completion_pct": 49.59,
         "sub_packages": [
           {
             "code": "DA26036",
             "name": "Hotel & Bungalow",
             "tender_b": 82.58,
-            "output_b": 50.36,
-            "pct": 60.98,
+            "output_b": 54.1,
+            "pct": 65.51,
             "budget_b": 64.43,
             "factory_budget_b": 25.72
           },
@@ -660,13 +660,13 @@
   "recent_orders": [
     {
       "kind": "Factory",
-      "status": "Pending",
+      "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
       "order_no": "DA24136.002.N-DH81",
       "desc": "khung tivi 165 căn",
       "amount_m": 2062.98,
-      "date": "Gần đây"
+      "date": "29/12/2026"
     },
     {
       "kind": "Factory",
