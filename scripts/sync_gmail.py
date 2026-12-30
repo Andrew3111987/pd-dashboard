@@ -497,8 +497,8 @@ def apply_gmail_sync(result: dict) -> None:
 
 
 def main():
-    user = (os.environ.get("GMAIL_USER") or "").strip() or "andrew3111987@gmail.com"
-    app_password = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
+    user = os.environ.get("GMAIL_USER", "andrew3111987@gmail.com").strip()
+    app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     if not app_password:
         print("SKIP: GMAIL_APP_PASSWORD secret is not set yet — keeping existing Gmail data.")
         sys.exit(0)
