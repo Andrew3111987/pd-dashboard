@@ -38,8 +38,8 @@ jobs:
 
       - name: Sync live emails & Excel reports from Gmail
         env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER || 'andrew3111987@gmail.com' }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD || secrets.PDDASHBOARD }}
         run: python3 scripts/sync_gmail.py
 
       - name: Rebuild PD Command Dashboard
