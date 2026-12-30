@@ -504,7 +504,10 @@ def build_web_app(data: dict) -> str:
         erp: ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at),
         gmail: ts.gmail_compiled_at || "2026-12-28T15:45:00+07:00",
         kpi: ts.kpi_as_of || "2026-12-27T23:59:00+07:00",
-        kpiLabel: ts.kpi_label || "KPI T12 tạm tính đến 27/12 (SLTH/NT 20/12)",
+        kpiLabel: ts.kpi_label || "BCT Tuần 4 (SLTH/NT đến 27/12) · P.QS 29/12 · Lương CN 11/11–10/12",
+        kpiShortLabel: ts.kpi_short_label || "BCT Tuần 4 (đến 27/12)",
+        slPeriodLabel: ts.sl_period_label || "đến 27/12",
+        slSourceLabel: ts.sl_source_label || "BCT Tuần 4",
         orders: ts.orders_synced_at || ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at),
         approvals: ts.approvals_synced_at || ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at),
         manpower: ts.manpower_synced_at || ts.erp_synced_at || parseFallbackUpdatedAt(DATA.meta && DATA.meta.updated_at)
@@ -616,8 +619,8 @@ def build_web_app(data: dict) -> str:
             <div class="rt-chip-left">
               <span class="rt-dot ${{kpiAge.level}}"></span>
               <div>
-                <div class="rt-chip-title">📊 KPI T12</div>
-                <div class="rt-chip-time">Đến 27/12 (SLTH/NT 20/12)</div>
+                <div class="rt-chip-title">📊 KPI & BCT T12</div>
+                <div class="rt-chip-time">${{ts.kpiShortLabel}}</div>
               </div>
             </div>
             <span class="rt-age ${{kpiAge.level}}">${{kpiAge.text}}</span>
@@ -637,7 +640,7 @@ def build_web_app(data: dict) -> str:
       const ts = getTimestamps();
       const erpAge = getRelativeAge(ts.erp);
       document.getElementById("modalUpdatedInfo").textContent =
-        `ERP đồng bộ gần nhất: ${{fmtVNTime(ts.erp, true)}} (${{erpAge.text}}). Gmail/Cảnh báo tổng hợp: ${{fmtVNTime(ts.gmail, true)}}.`;
+        `ERP đồng bộ gần nhất: ${{fmtVNTime(ts.erp, true)}} (${{erpAge.text}}). Gmail/BCT tổng hợp: ${{fmtVNTime(ts.gmail, true)}}. (Lưu ý: GitHub Actions hiện tự đồng bộ ERP; dữ liệu Gmail/Excel cần chạy tổng hợp Gmail riêng).`;
       document.getElementById("updateModal").classList.add("open");
     }}
     function closeUpdateSheet() {{
@@ -654,14 +657,15 @@ def build_web_app(data: dict) -> str:
         const res = await fetch(`./data/dashboard-data.json?t=${{Date.now()}}`, {{ cache: "no-store" }});
         if (!res.ok) throw new Error("HTTP " + res.status);
         const fresh = await res.json();
-        const changed = !DATA.meta || fresh.meta.updated_at !== DATA.meta.updated_at;
+        const changed = !DATA.meta || fresh.meta.updated_at !== DATA.meta.updated_at ||
+          JSON.stringify(fresh.meta.timestamps) !== JSON.stringify(DATA.meta.timestamps);
         DATA = fresh;
         lastAutoFetchMs = Date.now();
         renderAll();
         if (!silent) {{
-          showToast("✅ Đã cập nhật dữ liệu mới nhất: " + fmtVNTime(getTimestamps().erp, true));
+          showToast("✅ Đã tải bản mới nhất (ERP: " + fmtVNTime(getTimestamps().erp) + " · Gmail: " + fmtVNTime(getTimestamps().gmail) + ")");
         }} else if (changed) {{
-          showToast("⚡ Đã tự động cập nhật bản ERP lúc " + fmtVNTime(getTimestamps().erp));
+          showToast("⚡ Đã tự động cập nhật dữ liệu mới nhất!");
         }}
       }} catch (err) {{
         if (!silent) showToast("⚠️ Không tải được bản mới — đang dùng dữ liệu sẵn có.");
@@ -698,8 +702,8 @@ def build_web_app(data: dict) -> str:
 
       const kpis = [
         {{ label: "Tổng HĐ 7 Dự án (ERP)", val: k.erp_total_tender_7_projects_b.toFixed(1) + " tỷ", sub: "Chưa tính Westin", stamp: `⚡ ERP: ${{fmtVNTime(ts.erp)}}`, cls: "c-primary" }},
-        {{ label: "SLTH T12 (đến 20/12)", val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, stamp: `📊 BCT Tuần 3 · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: "c-red" }},
-        {{ label: "SLNT T12 (đến 20/12)", val: k.slnt_pct + "%", sub: `${{k.slnt_actual_b}} / ${{k.slnt_plan_b}} tỷ`, stamp: `📊 BCT Tuần 3 · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: "c-amber" }},
+        {{ label: `SLTH T12 (${{ts.slPeriodLabel}})`, val: k.slth_pct + "%", sub: `${{k.slth_actual_b}} / ${{k.slth_plan_b}} tỷ`, stamp: `📊 ${{ts.slSourceLabel}} · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: "c-red" }},
+        {{ label: `SLNT T12 (${{ts.slPeriodLabel}})`, val: k.slnt_pct + "%", sub: `${{k.slnt_actual_b}} / ${{k.slnt_plan_b}} tỷ`, stamp: `📊 ${{ts.slSourceLabel}} · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: "c-amber" }},
         {{ label: "Lương CN (chuẩn ≤12%)", val: k.labor_cost_pct + "%", sub: "Kỳ 11/11–10/12", stamp: `📊 KPI T12 · tổng hợp ${{fmtVNTime(ts.gmail)}}`, cls: k.labor_cost_pct > 12 ? "c-red" : "c-green" }},
         {{ label: "ERP Chờ Duyệt", val: k.pending_approvals_count + " mục", sub: approvalSub, stamp: `⚡ ERP: ${{fmtVNTime(ts.approvals)}} (${{erpAge.text}})`, cls: k.pending_approvals_count > 0 ? "c-amber" : "c-green" }}
       ];
