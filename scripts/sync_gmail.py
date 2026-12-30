@@ -497,11 +497,19 @@ def apply_gmail_sync(result: dict) -> None:
 
 
 def main():
-    user = (os.environ.get("GMAIL_USER") or "").strip() or "andrew3111987@gmail.com"
-    app_password = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
+    user = re.sub(r"[\s\u00a0\u200b-\u200d\ufeff]+", "", os.environ.get("GMAIL_USER") or "") or "andrew3111987@gmail.com"
+    raw_pass = os.environ.get("GMAIL_APP_PASSWORD") or ""
+    # Strip all ASCII & Unicode whitespace (including iOS NBSP \u00a0, tabs, newlines, zero-width chars)
+    app_password = re.sub(r"[\s\u00a0\u200b-\u200d\ufeff]+", "", raw_pass)
     if not app_password:
         print("SKIP: GMAIL_APP_PASSWORD secret is not set yet — keeping existing Gmail data.")
         sys.exit(0)
+    is_ascii = app_password.isascii()
+    is_16_alpha = bool(re.fullmatch(r"[a-zA-Z]{16}", app_password))
+    print(f"Gmail IMAP login: user={user}, pass_len={len(app_password)}, ascii={is_ascii}, app_pass_16_alpha={is_16_alpha}")
+    if not is_ascii:
+        print("ERROR: Secret contains non-ASCII characters. Please paste only the 16-letter Google App Password.", file=sys.stderr)
+        sys.exit(1)
     result = fetch_gmail(user, app_password)
     apply_gmail_sync(result)
 
