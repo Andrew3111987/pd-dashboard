@@ -36,6 +36,12 @@ jobs:
           ERP_PASS: ${{ secrets.ERP_PASS }}
         run: python3 scripts/sync_erp.py
 
+      - name: Sync live emails & Excel reports from Gmail
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python3 scripts/sync_gmail.py
+
       - name: Rebuild PD Command Dashboard
         run: python3 scripts/build_dashboard.py
 
