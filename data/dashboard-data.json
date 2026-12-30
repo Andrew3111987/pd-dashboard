@@ -13,7 +13,16 @@
       "Hạn bàn giao Sailing Hạ Long đã cập nhật theo xác nhận GĐDA: Giữa tháng 03/2027.",
       "Các biên bản xử phạt (Sonasea 860,5tr; Sailing 2 TB BIM Group) tạm ghi nhận, tính khấu trừ sau.",
       "Số liệu SLTH/SLNT T12 theo BCT Tuần 3 PTC (lũy kế 30/11–20/12); Lương CN theo kỳ 11/11–10/12."
-    ]
+    ],
+    "timestamps": {
+      "erp_synced_at": "2026-12-30T07:36:00+07:00",
+      "gmail_compiled_at": "2026-12-28T15:45:00+07:00",
+      "kpi_as_of": "2026-12-27T23:59:00+07:00",
+      "kpi_label": "KPI T12 tạm tính đến 27/12 (SLTH/NT đến 20/12 · Lương CN 11/11–10/12)",
+      "orders_synced_at": "2026-12-30T07:36:00+07:00",
+      "approvals_synced_at": "2026-12-30T07:36:00+07:00",
+      "manpower_synced_at": "2026-12-30T07:36:00+07:00"
+    }
   },
   "kpi_summary": {
     "self_score": 4.82,
@@ -37,7 +46,9 @@
       "project": "Sonasea Nha Trang",
       "title": "SLTH T12 rất thấp (Hotel 13,3% · Public 9,3%) & thiếu quân số",
       "detail": "Chậm Prefunction, BGL10–16, Bungalow dãy 4, Yoga/Gym; BB 24/12 thiếu 95 người (165/260). ĐH Nhà máy DA26041.001.N-DH79 đang chờ GĐDA duyệt từ 25/12.",
-      "action": "Duyệt gấp DH79 trên ERP; chốt lại đường găng & hạn bàn giao với BQLDA CEO."
+      "action": "Duyệt gấp DH79 trên ERP; chốt lại đường găng & hạn bàn giao với BQLDA CEO.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "BCT Tuần 3 · BB 24/12 · ERP 28/12"
     },
     {
       "category": "schedule",
@@ -46,7 +57,9 @@
       "project": "Sailing Hạ Long",
       "title": "SLNT T12 mới đạt 17,9% — cần giữ nhịp về đích giữa T3/2027",
       "detail": "SLTH T12 đạt 22,6%, SLNT 17,9%; đã nhận 2 TB nhắc tiến độ tuần của BIM Group (16/12 & 21/12).",
-      "action": "Đẩy nghiệm thu cuốn chiếu từng căn Villa, chốt văn bản tiến độ mốc giữa T3/2027."
+      "action": "Đẩy nghiệm thu cuốn chiếu từng căn Villa, chốt văn bản tiến độ mốc giữa T3/2027.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "BCT Tuần 3 · TB BIM Group (16/12 & 21/12)"
     },
     {
       "category": "schedule",
@@ -55,7 +68,10 @@
       "project": "Westin (269 Kim Mã)",
       "title": "Sát hạn nộp lại VLHT phòng mẫu (29/12/2026)",
       "detail": "Khối QHTK1 BRG yêu cầu điều chỉnh và nộp lại các vật liệu phòng mẫu chưa đạt trước thứ Ba 29/12/2026.",
-      "action": "Kiểm tra chốt 100% Material List phòng mẫu trước hạn 29/12."
+      "action": "Kiểm tra chốt 100% Material List phòng mẫu trước hạn 29/12.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Gmail QHTK1 BRG",
+      "deadline": "2026-12-29"
     },
     {
       "category": "schedule",
@@ -64,7 +80,10 @@
       "project": "Sofitel HP (BP21)",
       "title": "Hạn nộp bộ hồ sơ đầu kỳ Turner (01/01/2027)",
       "detail": "Phải nộp Tiến độ tổng thể, Submittal Schedule, Long Lead Items, danh sách Procore trong 7 ngày từ Kick-off 25/12; giữ mốc Lift Lobby B1–B3 cho ACCOR cuối T5/2027.",
-      "action": "Gửi danh sách nhân sự Procore & đẩy nhanh ký HĐ thu 20% tạm ứng."
+      "action": "Gửi danh sách nhân sự Procore & đẩy nhanh ký HĐ thu 20% tạm ứng.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Biên bản Kick-off Turner 25/12",
+      "deadline": "2027-01-01"
     },
     {
       "category": "cost",
@@ -73,7 +92,9 @@
       "project": "Hồ Tràm (BOH & Public)",
       "title": "Tỷ lệ NS nhân công vượt chuẩn nghiêm trọng (BOH 30,4% · Public 23,8%)",
       "detail": "Theo bảng NS 22/12: BOH phát hành 30,4% (vượt ERP 17,9%), Public 23,8%, 26 Suites 14,0% — đều vượt chuẩn KPI ≤12%.",
-      "action": "Khóa chặt định mức nhân công gói Facility (DA26059 – ERP 10,8%) và rà soát giải trình gói cũ."
+      "action": "Khóa chặt định mức nhân công gói Facility (DA26059 – ERP 10,8%) và rà soát giải trình gói cũ.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Bảng NS nhân công 22/12 · ERP"
     },
     {
       "category": "cost",
@@ -82,7 +103,9 @@
       "project": "Sonasea Hotel & Sailing",
       "title": "Lương CN vượt chuẩn 12% (Sonasea Hotel 19,3% · Sailing 18,8%)",
       "detail": "Toàn khu vực đang ở mức 14,3%. Sailing có 151 công nhật ngày 28/12 và 11 phiếu OT chờ duyệt trên ERP.",
-      "action": "Chuyển công nhật sang giao khoán theo căn/hạng mục; rà soát chặt 13 phiếu OT chờ duyệt."
+      "action": "Chuyển công nhật sang giao khoán theo căn/hạng mục; rà soát chặt 13 phiếu OT chờ duyệt.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "KPI Lương CN 11/11–10/12 · ERP 28/12"
     },
     {
       "category": "cost",
@@ -91,7 +114,9 @@
       "project": "Tiến Bộ Plaza (BP15)",
       "title": "NS nhân công ERP đã ở mức 13,9% (>12%)",
       "detail": "Ngân sách CN ERP là 8,61 tỷ / 61,95 tỷ NS nhà máy (13,9%), cao hơn ngưỡng KPI ngay khi bắt đầu đại trà.",
-      "action": "Tối ưu biện pháp lắp đặt & đơn giá giao khoán ngay từ tầng 5–6."
+      "action": "Tối ưu biện pháp lắp đặt & đơn giá giao khoán ngay từ tầng 5–6.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Ngân sách ERP 28/12"
     },
     {
       "category": "cost",
@@ -100,7 +125,9 @@
       "project": "Sonasea & Sailing",
       "title": "Rủi ro biên bản xử phạt CĐT (tạm ghi nhận tính sau)",
       "detail": "Sonasea có 16 BB tổng 860,5tr; Sailing có 2 TB phạt tuần BIM Group (tạm ghi nhận, chưa chốt khấu trừ KSCP).",
-      "action": "Chặn tuyệt đối không phát sinh biên bản mới trong giai đoạn cuối năm."
+      "action": "Chặn tuyệt đối không phát sinh biên bản mới trong giai đoạn cuối năm.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Tổng hợp BB xử phạt CĐT đến 28/12"
     },
     {
       "category": "quality",
@@ -109,7 +136,10 @@
       "project": "Sonasea Public (DA26041)",
       "title": "Thảm sàn chưa đạt chỉ tiêu PCCC QCVN 06:2022 (CV2)",
       "detail": "BCT QA/QC tuần 4 (21–27/12): Thảm sàn BA-CP-01, MT-CP-01, VL-CP-01 chưa rõ bên chịu chi phí thí nghiệm/giấy tờ QCVN 06:2022 đạt CV2 (NCC, Alliance hay CĐT).",
-      "action": "Đốc thúc Phòng Hợp đồng chốt gấp với NCC trước 02/01/2027 để không tắc nghiệm thu Claim 2."
+      "action": "Đốc thúc Phòng Hợp đồng chốt gấp với NCC trước 02/01/2027 để không tắc nghiệm thu Claim 2.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "BCT QA/QC Tuần 4 (21–27/12)",
+      "deadline": "2027-01-02"
     },
     {
       "category": "quality",
@@ -118,7 +148,9 @@
       "project": "Sonasea Nha Trang",
       "title": "Tái diễn lỗi ATLĐ & VSLĐ trên công trường",
       "detail": "T12 ghi nhận BB rượu bia, hút thuốc, không dọn vệ sinh tầng 5–7 & Bungalow, cắt tường tầng 7 không che chắn.",
-      "action": "Giao CHT kiểm tra cuối ca hằng ngày, phạt nội bộ đội/NTP tái phạm."
+      "action": "Giao CHT kiểm tra cuối ca hằng ngày, phạt nội bộ đội/NTP tái phạm.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Tổng hợp BB ATLĐ/VSLĐ T12"
     },
     {
       "category": "quality",
@@ -127,7 +159,9 @@
       "project": "Tiến Bộ Plaza (BP15)",
       "title": "Thiếu giám sát BCH so với quy mô quân số hiện trường",
       "detail": "Báo cáo ERP 28/12 chỉ ghi nhận 1 BCH quản lý 102 công nhân (49 ALC + 53 NTP) — tiềm ẩn rủi ro lỗi chất lượng lắp đặt.",
-      "action": "Kiểm tra ngay định biên giám sát/QAQC thực tế tại công trường."
+      "action": "Kiểm tra ngay định biên giám sát/QAQC thực tế tại công trường.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Báo cáo nhân lực ERP 28/12"
     },
     {
       "category": "quality",
@@ -136,7 +170,9 @@
       "project": "ODC Quận 1",
       "title": "Còn tồn đọng Defect Inox cần đóng dứt điểm",
       "detail": "Dù được BRG khen đẹp 22/12, vẫn còn hạng mục Defect Inox cần xử lý triệt để để bàn giao & quyết toán.",
-      "action": "Chốt lịch xử lý dứt điểm Defect Inox trong tuần này."
+      "action": "Chốt lịch xử lý dứt điểm Defect Inox trong tuần này.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Báo cáo công trường BRG 22/12"
     },
     {
       "category": "quality",
@@ -145,7 +181,9 @@
       "project": "Sailing Hạ Long",
       "title": "Sai lệch nhập liệu quân số NTP trên ERP",
       "detail": "Báo cáo ERP 28/12 để cột Subcontractor = 0 nhưng ghi chú thực tế có 84 NTP (tổng 235 người).",
-      "action": "Nhắc thư ký công trường nhập đúng trường dữ liệu ERP từ ngày mai."
+      "action": "Nhắc thư ký công trường nhập đúng trường dữ liệu ERP từ ngày mai.",
+      "compiled_at": "2026-12-28T15:45:00+07:00",
+      "source": "Báo cáo nhân lực ERP 28/12"
     }
   ],
   "projects": [
@@ -184,7 +222,8 @@
             "budget_b": 55.67,
             "factory_budget_b": 16.09
           }
-        ]
+        ],
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 108.46,
@@ -219,7 +258,8 @@
         "Duyệt ngay đơn hàng nhà máy DA26041.001.N-DH79 trên ERP",
         "Chốt lại biểu đồ quân số & hạn bàn giao chính thức với BQLDA CEO",
         "Siết kỷ luật ATLĐ/VSLĐ tại công trường, chặn phát sinh BB mới"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     },
     {
       "id": "sailing",
@@ -246,7 +286,8 @@
             "budget_b": 231.58,
             "factory_budget_b": 106.95
           }
-        ]
+        ],
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 61.86,
@@ -261,7 +302,8 @@
         "bch": 17,
         "workers": 161,
         "sub": 89,
-        "note": "ERP 2026-12-29: 17 BCH + 161 CN Alliance + 89 NTP = 267 người"
+        "note": "ERP 2026-12-29: 17 BCH + 161 CN Alliance + 89 NTP = 267 người",
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "construction_status": {
         "status_badge": "Đang thi công đại trà · Bám mốc giữa T3/2027",
@@ -281,7 +323,8 @@
         "Rà soát và xử lý 11 phiếu Overtime (OT) chờ duyệt trên ERP",
         "Chuyển dịch từ công nhật sang giao khoán theo căn Villa để kéo lương CN về ≤12%",
         "Chấn chỉnh thư ký công trường nhập đúng cột Subcontractor trên ERP"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     },
     {
       "id": "tienbo",
@@ -309,7 +352,8 @@
             "budget_b": 143.34,
             "factory_budget_b": 61.95
           }
-        ]
+        ],
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -324,7 +368,8 @@
         "bch": 16,
         "workers": 54,
         "sub": 54,
-        "note": "ERP 2026-12-29: 16 BCH + 54 CN Alliance + 54 NTP = 124 người"
+        "note": "ERP 2026-12-29: 16 BCH + 54 CN Alliance + 54 NTP = 124 người",
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "construction_status": {
         "status_badge": "Chuyển từ Mock-up sang đại trà",
@@ -344,7 +389,8 @@
         "Kiểm tra kế hoạch sản xuất Nhà máy cho 4 đơn hàng T5,6 vừa Release (2,96 tỷ)",
         "Rà soát định biên BCH/giám sát tại công trường (hiện ERP báo 1 BCH / 102 CN+NTP)",
         "Tối ưu giao khoán lắp đặt để kéo chi phí nhân công từ 13,9% xuống ≤12%"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     },
     {
       "id": "hotram",
@@ -401,7 +447,8 @@
             "budget_b": 23.59,
             "factory_budget_b": 8.37
           }
-        ]
+        ],
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -416,7 +463,8 @@
         "bch": 18,
         "workers": 59,
         "sub": 18,
-        "note": "ERP 2026-12-29: 18 BCH + 59 CN Alliance + 18 NTP = 95 người"
+        "note": "ERP 2026-12-29: 18 BCH + 59 CN Alliance + 18 NTP = 95 người",
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "construction_status": {
         "status_badge": "Hoàn thiện gói cũ · Khởi động Facility",
@@ -436,7 +484,8 @@
         "Kiểm soát chặt định mức nhân công cho gói Facility (giữ ≤10,8% theo ERP)",
         "Rà soát giải trình vượt NS nhân công gói BOH (30,4%) & Public (23,8%) với PTC",
         "Đẩy tiến độ nghiệm thu 26 căn Suites (hiện 38,03%)"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     },
     {
       "id": "odc",
@@ -463,7 +512,8 @@
             "budget_b": 24.45,
             "factory_budget_b": 9.74
           }
-        ]
+        ],
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 2.06,
@@ -478,7 +528,8 @@
         "bch": 7,
         "workers": 21,
         "sub": 3,
-        "note": "ERP 2026-12-29: 7 BCH + 21 CN Alliance + 3 NTP = 31 người"
+        "note": "ERP 2026-12-29: 7 BCH + 21 CN Alliance + 3 NTP = 31 người",
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "construction_status": {
         "status_badge": "Hoàn thiện bàn giao · Đóng Defect",
@@ -498,7 +549,8 @@
         "Đóng dứt điểm danh sách Defect Inox và chốt nghiệm thu bàn giao với BRG",
         "Duyệt Site Order gạch VO09 (4,14tr) và kiểm tra 2 phiếu OT chờ duyệt",
         "Cập nhật sản lượng đã thực hiện lên ERP Tender Dashboard"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     },
     {
       "id": "westin",
@@ -550,7 +602,8 @@
         "Kiểm tra nộp lại đầy đủ VLHT phòng mẫu chưa đạt cho BRG QHTK1 trước 29/12/2026",
         "Chốt danh mục Material List không bỏ sót hạng mục nào",
         "Đôn đốc HCNS/P.QS chốt phỏng vấn QSL & QAQC cho Westin"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     },
     {
       "id": "sofitel",
@@ -577,7 +630,8 @@
             "budget_b": null,
             "factory_budget_b": null
           }
-        ]
+        ],
+        "synced_at": "2026-12-30T07:36:00+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -612,7 +666,8 @@
         "Hoàn tất thương thảo ký HĐ với anh Hà (DOJILAND) & làm bảo lãnh thu 20% tạm ứng (~56,8 tỷ)",
         "Nộp danh sách nhân sự lập Procore, Tiến độ tổng thể, Submittal & Long Lead Items trước 01/01/2027",
         "Lập kế hoạch phối hợp Lift Lobby B1–B3 với GEE (BP22) đảm bảo mốc ACCOR cuối T5/2027"
-      ]
+      ],
+      "compiled_at": "2026-12-28T15:45:00+07:00"
     }
   ],
   "pending_approvals": [
