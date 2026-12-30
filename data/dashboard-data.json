@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-30 07:51 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-30 11:08 +07:00 (Auto Remote)",
     "report_date": "2026-12-30",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -15,13 +15,13 @@
       "Số liệu SLTH/SLNT T12 đã cập nhật theo BCT Tuần 4 PTC (lũy kế 30/11–27/12/2026); Thanh toán theo P.QS ngày 29/12/2026; Lương CN theo kỳ 11/11–10/12."
     ],
     "timestamps": {
-      "erp_synced_at": "2026-12-30T07:51:33+07:00",
+      "erp_synced_at": "2026-12-30T11:08:12+07:00",
       "gmail_compiled_at": "2026-12-30T07:55:00+07:00",
       "kpi_as_of": "2026-12-29T22:19:00+07:00",
       "kpi_label": "BCT Tuần 4 (SLTH/NT đến 27/12) · P.QS 29/12 · Lương CN 11/11–10/12",
-      "orders_synced_at": "2026-12-30T07:51:33+07:00",
-      "approvals_synced_at": "2026-12-30T07:51:33+07:00",
-      "manpower_synced_at": "2026-12-30T07:36:00+07:00",
+      "orders_synced_at": "2026-12-30T11:08:12+07:00",
+      "approvals_synced_at": "2026-12-30T11:08:12+07:00",
+      "manpower_synced_at": "2026-12-30T11:08:12+07:00",
       "kpi_short_label": "BCT Tuần 4 (đến 27/12)",
       "sl_period_label": "đến 27/12",
       "sl_source_label": "BCT Tuần 4"
@@ -193,15 +193,15 @@
       "handover_deadline": "30/12/2026 (cần chốt văn bản gia hạn với CĐT)",
       "erp": {
         "tender_value_b": 180.32,
-        "output_value_b": 89.42,
-        "completion_pct": 49.59,
+        "output_value_b": 94.78,
+        "completion_pct": 52.56,
         "sub_packages": [
           {
             "code": "DA26036",
             "name": "Hotel & Bungalow",
             "tender_b": 82.58,
-            "output_b": 54.1,
-            "pct": 65.51,
+            "output_b": 59.46,
+            "pct": 72.0,
             "budget_b": 64.43,
             "factory_budget_b": 25.72
           },
@@ -215,7 +215,7 @@
             "factory_budget_b": 16.09
           }
         ],
-        "synced_at": "2026-12-30T07:51:33+07:00"
+        "synced_at": "2026-12-30T11:08:12+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 108.46,
@@ -279,7 +279,7 @@
             "factory_budget_b": 106.95
           }
         ],
-        "synced_at": "2026-12-30T07:51:33+07:00"
+        "synced_at": "2026-12-30T11:08:12+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 61.86,
@@ -292,10 +292,11 @@
       },
       "manpower_today": {
         "bch": 17,
-        "workers": 161,
-        "sub": 89,
-        "note": "ERP 2026-12-29: 17 BCH + 161 CN Alliance + 89 NTP = 267 người",
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "workers": 149,
+        "sub": 83,
+        "note": "ERP 2026-12-30: 17 BCH + 149 CN Alliance + 83 NTP = 249 người",
+        "synced_at": "2026-12-30T11:08:12+07:00",
+        "data_date": "2026-12-30"
       },
       "construction_status": {
         "status_badge": "Đang thi công đại trà · Bám mốc giữa T3/2027",
@@ -345,7 +346,7 @@
             "factory_budget_b": 61.95
           }
         ],
-        "synced_at": "2026-12-30T07:51:33+07:00"
+        "synced_at": "2026-12-30T11:08:12+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -357,11 +358,12 @@
         "labor_pct_detail": "NS CN ERP 8,61 tỷ = 13,9% NS NM (đã cao hơn mốc chuẩn 12%)"
       },
       "manpower_today": {
-        "bch": 16,
-        "workers": 54,
-        "sub": 54,
-        "note": "ERP 2026-12-29: 16 BCH + 54 CN Alliance + 54 NTP = 124 người",
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "bch": 17,
+        "workers": 55,
+        "sub": 45,
+        "note": "ERP 2026-12-30: 17 BCH + 55 CN Alliance + 45 NTP = 117 người",
+        "synced_at": "2026-12-30T11:08:12+07:00",
+        "data_date": "2026-12-30"
       },
       "construction_status": {
         "status_badge": "Chuyển từ Mock-up sang đại trà",
@@ -440,7 +442,7 @@
             "factory_budget_b": 8.37
           }
         ],
-        "synced_at": "2026-12-30T07:51:33+07:00"
+        "synced_at": "2026-12-30T11:08:12+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -452,11 +454,12 @@
         "labor_pct_detail": "Public: 23,8% | BOH phát hành: 30,4% (vượt ERP 17,9%) | 26 Suites: 14,0% | Facility ERP: 10,8%"
       },
       "manpower_today": {
-        "bch": 18,
-        "workers": 59,
-        "sub": 18,
-        "note": "ERP 2026-12-29: 18 BCH + 59 CN Alliance + 18 NTP = 95 người",
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "bch": 23,
+        "workers": 66,
+        "sub": 17,
+        "note": "ERP 2026-12-30: 23 BCH + 66 CN Alliance + 17 NTP = 106 người",
+        "synced_at": "2026-12-30T11:08:12+07:00",
+        "data_date": "2026-12-30"
       },
       "construction_status": {
         "status_badge": "Hoàn thiện gói cũ · Khởi động Facility",
@@ -505,7 +508,7 @@
             "factory_budget_b": 9.74
           }
         ],
-        "synced_at": "2026-12-30T07:51:33+07:00"
+        "synced_at": "2026-12-30T11:08:12+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 2.06,
@@ -719,16 +722,6 @@
       "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
-      "order_no": "DA24136.002.N-DH78",
-      "desc": "T7: don hang 50 tu ao",
-      "amount_m": 1371.94,
-      "date": "29/12/2026"
-    },
-    {
-      "kind": "Factory",
-      "status": "Released",
-      "project": "DA24136",
-      "project_short": "Tiến Bộ BP15",
       "order_no": "DA24136.002.N-DH79",
       "desc": "T8,4: 47 may giat say",
       "amount_m": 1144.99,
@@ -747,51 +740,31 @@
     {
       "kind": "Factory",
       "status": "Released",
-      "project": "DA25328",
-      "project_short": "Sailing HL",
-      "order_no": "EX25328.012.N-DH01",
-      "desc": "ĐƠN ĐẶT HÀNG ĐỒ RỜI (LẦN 7) - khối lượng bổ sung",
-      "amount_m": 817.83,
-      "date": "29/12/2026"
-    },
-    {
-      "kind": "Site (Sub)",
-      "status": "Released",
-      "project": "DA25328",
-      "project_short": "Sailing HL",
-      "order_no": "EX25328.011.C-DH01",
-      "desc": "Đơn hàng ốp đá viền thành hồ bơi",
-      "amount_m": 426.27,
-      "date": "Gần đây"
-    },
-    {
-      "kind": "Site (Sub)",
-      "status": "Released",
-      "project": "DA25328",
-      "project_short": "Sailing HL",
-      "order_no": "EX25328.011.C-DH02",
-      "desc": "Đơn hàng điều chỉnh TCSN nhà thầu Hải Khánh",
-      "amount_m": 356.71,
-      "date": "Gần đây"
-    },
-    {
-      "kind": "Factory",
-      "status": "Pending",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
       "order_no": "EX24136.001.N-DH11",
       "desc": "DH EX 0028 DH SỐ 11 DH CỬA TRƯỢT VÀO WC",
       "amount_m": 354.98,
-      "date": "Gần đây"
+      "date": "30/12/2026"
     },
     {
       "kind": "Factory",
-      "status": "Pending",
+      "status": "Released",
       "project": "DA24136",
       "project_short": "Tiến Bộ BP15",
       "order_no": "EX24136.001.N-DH10",
       "desc": "DH EX 0027 DH 28 BỘ CỮA TRƯỢT VÀO WC",
       "amount_m": 283.98,
+      "date": "30/12/2026"
+    },
+    {
+      "kind": "Site (Sub)",
+      "status": "Released",
+      "project": "DA25328",
+      "project_short": "Sailing HL",
+      "order_no": "EX25328.011.C-DH04",
+      "desc": "ĐƠN HÀNG ĐÁ VIỀN THÀNH HỒ BƠI - NHÀ THẦU CƯỜNG THỊNH",
+      "amount_m": 265.39,
       "date": "Gần đây"
     },
     {
@@ -802,6 +775,16 @@
       "order_no": "EX25328.011.C-DH03",
       "desc": "Đơn hàng điều chỉnh TCSN nhà thầu Tổ đội Chiến",
       "amount_m": 172.2,
+      "date": "Gần đây"
+    },
+    {
+      "kind": "Site (Sub)",
+      "status": "Released",
+      "project": "DA25328",
+      "project_short": "Sailing HL",
+      "order_no": "EX25328.011.C-DH05",
+      "desc": "ĐƠN HÀNG ĐÁ VIỀN THÀNH HỒ BƠI - NHÀ THẦU MINH HOÀNG",
+      "amount_m": 160.89,
       "date": "Gần đây"
     },
     {
