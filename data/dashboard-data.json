@@ -2,7 +2,7 @@
   "meta": {
     "title": "PD Command Dashboard — 7 Dự Án",
     "director": "Nguyễn Tuấn Anh (PD)",
-    "updated_at": "2026-12-30 07:36 +07:00 (Auto Remote)",
+    "updated_at": "2026-12-30 07:51 +07:00 (Auto Remote)",
     "report_date": "2026-12-30",
     "sources": [
       "Alliance ERP (alliancevn.company)",
@@ -15,12 +15,12 @@
       "Số liệu SLTH/SLNT T12 theo BCT Tuần 3 PTC (lũy kế 30/11–20/12); Lương CN theo kỳ 11/11–10/12."
     ],
     "timestamps": {
-      "erp_synced_at": "2026-12-30T07:36:00+07:00",
+      "erp_synced_at": "2026-12-30T07:51:33+07:00",
       "gmail_compiled_at": "2026-12-28T15:45:00+07:00",
       "kpi_as_of": "2026-12-27T23:59:00+07:00",
       "kpi_label": "KPI T12 tạm tính đến 27/12 (SLTH/NT đến 20/12 · Lương CN 11/11–10/12)",
-      "orders_synced_at": "2026-12-30T07:36:00+07:00",
-      "approvals_synced_at": "2026-12-30T07:36:00+07:00",
+      "orders_synced_at": "2026-12-30T07:51:33+07:00",
+      "approvals_synced_at": "2026-12-30T07:51:33+07:00",
       "manpower_synced_at": "2026-12-30T07:36:00+07:00"
     }
   },
@@ -223,7 +223,7 @@
             "factory_budget_b": 16.09
           }
         ],
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "synced_at": "2026-12-30T07:51:33+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 108.46,
@@ -287,7 +287,7 @@
             "factory_budget_b": 106.95
           }
         ],
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "synced_at": "2026-12-30T07:51:33+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 61.86,
@@ -353,7 +353,7 @@
             "factory_budget_b": 61.95
           }
         ],
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "synced_at": "2026-12-30T07:51:33+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -448,7 +448,7 @@
             "factory_budget_b": 8.37
           }
         ],
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "synced_at": "2026-12-30T07:51:33+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": null,
@@ -513,7 +513,7 @@
             "factory_budget_b": 9.74
           }
         ],
-        "synced_at": "2026-12-30T07:36:00+07:00"
+        "synced_at": "2026-12-30T07:51:33+07:00"
       },
       "t12_metrics": {
         "slth_plan_b": 2.06,
